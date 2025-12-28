@@ -116,7 +116,7 @@ image: url(:/ico/image/ico/layout-top-2-line.svg);</string>
 border:0px solid #BDBDBD;</string>
             </property>
             <property name="text">
-             <string>状态栏与导航栏</string>
+             <string>Status Bar &amp; Navigation Bar</string>
             </property>
            </widget>
           </item>
@@ -145,7 +145,7 @@ border:0px solid #BDBDBD;</string>
               <string notr="true">background-color:rgba(255,255,255,0.8);border-radius:0px;border:0px;border-bottom:1px solid #BDBDBD;</string>
              </property>
              <property name="text">
-              <string>隐藏状态栏图标</string>
+              <string>Hide Status Bar Icons</string>
              </property>
              <property name="alignment">
               <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -165,7 +165,7 @@ border:0px solid #BDBDBD;</string>
                 <string notr="true">background-color:rgba(255,255,255,0);border-radius:4px;border:0px;</string>
                </property>
                <property name="text">
-                <string>静音 /震动</string>
+                <string>Mute / Vibrate</string>
                </property>
               </widget>
              </item>
@@ -180,7 +180,7 @@ border:0px solid #BDBDBD;</string>
                 <string notr="true">background-color:rgba(255,255,255,0);border-radius:4px;border:0px;</string>
                </property>
                <property name="text">
-                <string>飞行模式</string>
+                <string>Airplane Mode</string>
                </property>
               </widget>
              </item>
@@ -195,7 +195,7 @@ border:0px solid #BDBDBD;</string>
                 <string notr="true">background-color:rgba(255,255,255,0);border-radius:4px;border:0px;</string>
                </property>
                <property name="text">
-                <string>麦克风</string>
+                <string>Microphone</string>
                </property>
               </widget>
              </item>
@@ -210,7 +210,7 @@ border:0px solid #BDBDBD;</string>
                 <string notr="true">background-color:rgba(255,255,255,0);border-radius:4px;border:0px;</string>
                </property>
                <property name="text">
-                <string>蓝牙</string>
+                <string>Bluetooth</string>
                </property>
               </widget>
              </item>
@@ -225,7 +225,7 @@ border:0px solid #BDBDBD;</string>
                 <string notr="true">background-color:rgba(255,255,255,0);border-radius:4px;border:0px;</string>
                </property>
                <property name="text">
-                <string>热点</string>
+                <string>Hotspot</string>
                </property>
               </widget>
              </item>
@@ -255,7 +255,7 @@ border:0px solid #BDBDBD;</string>
                 <string notr="true">background-color:rgba(255,255,255,0);border-radius:4px;border:0px;</string>
                </property>
                <property name="text">
-                <string>WIFI</string>
+                <string>Wi-Fi</string>
                </property>
               </widget>
              </item>
@@ -284,7 +284,7 @@ QPushButton:hover{background-color:rgba(255,255,255,0.7);}
 QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
                </property>
                <property name="text">
-                <string>隐藏</string>
+                <string>Hide</string>
                </property>
               </widget>
              </item>
@@ -313,7 +313,7 @@ QPushButton:hover{background-color:rgba(255,255,255,0.7);}
 QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
                </property>
                <property name="text">
-                <string>重置</string>
+                <string>Reset</string>
                </property>
               </widget>
              </item>
@@ -328,7 +328,7 @@ QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
                 <string notr="true">background-color:rgba(255,255,255,0);border-radius:4px;border:0px;</string>
                </property>
                <property name="text">
-                <string>定位</string>
+                <string>Location</string>
                </property>
               </widget>
              </item>
@@ -343,7 +343,7 @@ QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
                 <string notr="true">background-color:rgba(255,255,255,0);border-radius:4px;border:0px;</string>
                </property>
                <property name="text">
-                <string>闹钟</string>
+                <string>Alarm</string>
                </property>
               </widget>
              </item>
@@ -358,7 +358,7 @@ QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
                 <string notr="true">background-color:rgba(255,255,255,0);border-radius:4px;border:0px;</string>
                </property>
                <property name="text">
-                <string>录屏状态</string>
+                <string>Screen Record</string>
                </property>
               </widget>
              </item>
@@ -373,7 +373,7 @@ QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
                 <string notr="true">background-color:rgba(255,255,255,0);border-radius:4px;border:0px;</string>
                </property>
                <property name="text">
-                <string>耳机</string>
+                <string>Headset</string>
                </property>
               </widget>
              </item>
@@ -400,7 +400,7 @@ QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
               <string notr="true">background-color:rgba(255,255,255,0.8);border-radius:0px;border:0px;border-bottom:1px solid #BDBDBD;</string>
              </property>
              <property name="text">
-              <string>全局隐藏</string>
+              <string>Global Hide</string>
              </property>
             </widget>
            </item>
@@ -431,7 +431,7 @@ QPushButton:hover{background-color:rgba(255,255,255,0.7);}
 QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
                </property>
                <property name="text">
-                <string>全局隐藏状态栏</string>
+                <string>Global Hide Status Bar</string>
                </property>
               </widget>
              </item>
@@ -460,7 +460,7 @@ QPushButton:hover{background-color:rgba(255,255,255,0.7);}
 QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
                </property>
                <property name="text">
-                <string>全局隐藏导航栏</string>
+                <string>Global Hide Nav Bar</string>
                </property>
               </widget>
              </item>
@@ -489,7 +489,7 @@ QPushButton:hover{background-color:rgba(255,255,255,0.7);}
 QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
                </property>
                <property name="text">
-                <string>同时隐藏</string>
+                <string>Hide Both</string>
                </property>
               </widget>
              </item>
@@ -518,7 +518,7 @@ QPushButton:hover{background-color:rgba(255,255,255,0.7);}
 QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
                </property>
                <property name="text">
-                <string>重置</string>
+                <string>Reset</string>
                </property>
               </widget>
              </item>

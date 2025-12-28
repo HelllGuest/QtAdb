@@ -25,16 +25,16 @@ devItem::~devItem()
 
 void devItem::setAddr(QString s)
 {
-    ui->label_addr_info->setText("序列号\n" + s);
+    ui->label_addr_info->setText("Serial No.\n" + s);
 }
 void devItem::setDevModel(QString s)
 {
-    ui->label_model_info->setText("型号\n" + explainer->get_words_after(s, ":"));
+    ui->label_model_info->setText("Model\n" + explainer->get_words_after(s, ":"));
 }
 
 void devItem::setDevice(QString s)
 {
-    ui->label_device_info->setText("设备代号\n" + explainer->get_words_after(s, ":"));
+    ui->label_device_info->setText("Device Name\n" + explainer->get_words_after(s, ":"));
 }
 
 void devItem::setName(QString s)
@@ -45,7 +45,7 @@ void devItem::setName(QString s)
 void devItem::setStat(QString s)
 {
     ui->label_stat_info->setText(s);
-    if(s=="[未授权]")
+    if(s=="[Unauthorized]")
     {
         ui->label_stat_info->setStyleSheet("background-color: rgba(237,90,101,0.6);"
                                            "border:0px solid #BDBDBD;"

@@ -100,7 +100,7 @@ image: url(:/ico/image/ico/stack-line.svg);</string>
 border:0px solid #BDBDBD;</string>
             </property>
             <property name="text">
-             <string>当前设备支持的所有库</string>
+             <string>All Libraries Supported by Current Device</string>
             </property>
            </widget>
           </item>

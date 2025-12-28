@@ -112,7 +112,7 @@ image: url(:/ico/image/ico/user-settings-line.svg);</string>
 border:0px solid #BDBDBD;</string>
             </property>
             <property name="text">
-             <string>所有账户</string>
+             <string>All Accounts</string>
             </property>
            </widget>
           </item>
@@ -188,7 +188,7 @@ QPushButton:hover{background-color:rgba(255,255,255,0.7);}
 QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
           </property>
           <property name="text">
-           <string>根据信息卸载或停用相应应用，即可移除账户</string>
+           <string>Uninstall or disable the corresponding app to remove the account</string>
           </property>
          </widget>
         </item>

@@ -100,7 +100,7 @@ image: url(:/ico/image/ico/android-line.svg);</string>
 border:0px solid #BDBDBD;</string>
             </property>
             <property name="text">
-             <string>应用</string>
+             <string>Apps</string>
             </property>
            </widget>
           </item>
@@ -154,7 +154,7 @@ QProgressBar:chunk{
              </font>
             </property>
             <property name="text">
-             <string>仅显示已停用</string>
+             <string>Show Disabled Only</string>
             </property>
            </widget>
           </item>
@@ -166,7 +166,7 @@ QProgressBar:chunk{
              </font>
             </property>
             <property name="text">
-             <string>仅显示已启用</string>
+             <string>Show Enabled Only</string>
             </property>
            </widget>
           </item>
@@ -178,7 +178,7 @@ QProgressBar:chunk{
              </font>
             </property>
             <property name="text">
-             <string>第三方</string>
+             <string>Third Party</string>
             </property>
            </widget>
           </item>
@@ -190,7 +190,7 @@ QProgressBar:chunk{
              </font>
             </property>
             <property name="text">
-             <string>系统</string>
+             <string>System</string>
             </property>
            </widget>
           </item>

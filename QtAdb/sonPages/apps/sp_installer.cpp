@@ -103,7 +103,7 @@ void sp_installer::on_selectBtn_clicked()
 {
     //qDebug() << "enter pushbutton slot";
     apkPath.clear();
-    apkPath = QFileDialog::getOpenFileName(this, QStringLiteral("选择安装包"), "F:",QStringLiteral("安装包(*.apk)"));
+    apkPath = QFileDialog::getOpenFileName(this, QStringLiteral("Select APK"), "F:",QStringLiteral("APK File(*.apk)"));
 
     ui->filePaths->setText(apkPath);
 
@@ -116,12 +116,12 @@ void sp_installer::stop_progressBar(QString str)
     {
         ui->progressBar->hide();
         this->setEnabled(true);
-        ui->filePaths->setText("安装成功");
+        ui->filePaths->setText("Installation Successful");
     }
     else
     {
         ui->progressBar->hide();
         this->setEnabled(true);
-        ui->filePaths->setText("出错");
+        ui->filePaths->setText("Error");
     }
 }

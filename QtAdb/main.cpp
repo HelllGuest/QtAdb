@@ -39,6 +39,7 @@ int main(int argc, char *argv[])
     a.setStyleSheet("QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 117, 117, 0.9);font-family: 'LXGW WenKai Lite'; font-size:12px;border-radius:4px;}");
 
 
+    /*
     QTranslator translator;
     const QStringList uiLanguages = QLocale::system().uiLanguages();
     for (const QString &locale : uiLanguages) {
@@ -48,6 +49,7 @@ int main(int argc, char *argv[])
             break;
         }
     }
+    */
 
     QPixmap pix(":/ico/image/ico/logo.svg");
     QSplashScreen splash(pix);

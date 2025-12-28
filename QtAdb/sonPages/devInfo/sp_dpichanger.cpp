@@ -80,7 +80,7 @@ sp_dpiChanger::~sp_dpiChanger()
 void sp_dpiChanger::setDpiInfo()
 {
     qDebug() << "dve of sonPage = " << dev.addr;
-    QString profile = process->run("adb shell wm density", dev).replace("Physical density", "默认").replace("Override density","当前").simplified();
+    QString profile = process->run("adb shell wm density", dev).replace("Physical density", "Physical").replace("Override density","Current").simplified();
     qDebug() << "02" << profile;
     ui->dpiInfo->setText(profile);
 }
@@ -96,12 +96,12 @@ void sp_dpiChanger::on_runBtn_clicked()
         //qDebug() << output;
 
         refresh();
-        ui->lineEdit->setPlaceholderText("已修改");
+        ui->lineEdit->setPlaceholderText("Modified");
     }
     else if(!ui->lineEdit->text().toInt())
     {
         ui->lineEdit->clear();
-        ui->lineEdit->setPlaceholderText("输入无效");
+        ui->lineEdit->setPlaceholderText("Invalid");
     }
     else
     {

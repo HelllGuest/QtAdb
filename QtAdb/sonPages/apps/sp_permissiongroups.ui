@@ -110,7 +110,7 @@ image: url(:/ico/image/ico/about/information-line.svg);</string>
 border:0px solid #BDBDBD;</string>
             </property>
             <property name="text">
-             <string>已知权限组</string>
+             <string>Permission Groups</string>
             </property>
            </widget>
           </item>

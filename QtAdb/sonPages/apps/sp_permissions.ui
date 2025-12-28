@@ -100,7 +100,7 @@ image: url(:/ico/image/ico/about/information-line.svg);</string>
 border:0px solid #BDBDBD;</string>
             </property>
             <property name="text">
-             <string>权限</string>
+             <string>Permissions</string>
             </property>
            </widget>
           </item>

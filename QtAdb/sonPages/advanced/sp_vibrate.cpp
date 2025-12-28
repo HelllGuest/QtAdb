@@ -15,16 +15,16 @@ sp_vibrate::sp_vibrate(QWidget *parent) :
     file.open(QFile::ReadOnly);
     ui->scrollArea->verticalScrollBar()->setStyleSheet(file.readAll());
 
-    ui->lineEdit_all->setPlaceholderText("0关   1开");
-    ui->lineEdit_all_charge->setPlaceholderText("0关   1开");
-    ui->lineEdit_all_haptic->setPlaceholderText("0关   1开");
-    ui->lineEdit_all_ring->setPlaceholderText("0关   1开");
-    ui->lineEdit_haptic->setPlaceholderText("请输入等级");
-    ui->lineEdit_haptic_hardware->setPlaceholderText("请输入等级");
-    ui->lineEdit_media->setPlaceholderText("请输入等级");
-    ui->lineEdit_alarm->setPlaceholderText("请输入等级");
-    ui->lineEdit_ring->setPlaceholderText("请输入等级");
-    ui->lineEdit_notification->setPlaceholderText("请输入等级");
+    ui->lineEdit_all->setPlaceholderText("0:Off 1:On");
+    ui->lineEdit_all_charge->setPlaceholderText("0:Off 1:On");
+    ui->lineEdit_all_haptic->setPlaceholderText("0:Off 1:On");
+    ui->lineEdit_all_ring->setPlaceholderText("0:Off 1:On");
+    ui->lineEdit_haptic->setPlaceholderText("Enter Level");
+    ui->lineEdit_haptic_hardware->setPlaceholderText("Enter Level");
+    ui->lineEdit_media->setPlaceholderText("Enter Level");
+    ui->lineEdit_alarm->setPlaceholderText("Enter Level");
+    ui->lineEdit_ring->setPlaceholderText("Enter Level");
+    ui->lineEdit_notification->setPlaceholderText("Enter Level");
 
     ui->lineEdit_alarm->setValidator(new QRegularExpressionValidator(QRegularExpression("^(([0-9]+\.[0-9]*[1-9][0-9]*)|([0-9]*[1-9][0-9]*\.[0-9]+)|([0-9]*[1-9][0-9]*))$")));
     ui->lineEdit_all->setValidator(new QRegularExpressionValidator(QRegularExpression("^(([0-9]+\.[0-9]*[1-9][0-9]*)|([0-9]*[1-9][0-9]*\.[0-9]+)|([0-9]*[1-9][0-9]*))$")));
@@ -161,9 +161,9 @@ void sp_vibrate::refresh()
     QEventLoop::connect(thread_level_ring,SIGNAL(signal_output(QString)),this,SLOT(setText_level_ring(QString)));
     thread_level_ring->start();
 
-    //ui->current_animator->setText("当前：" + process->run("adb shell settings get global animator_duration_scale",dev).simplified());
-    //ui->current_transition->setText("当前：" + process->run("adb shell settings get global transition_animation_scale",dev).simplified());
-    //ui->current_window->setText("当前：" + process->run("adb shell settings get global window_animation_scale",dev).simplified());
+    //ui->current_animator->setText("Current: " + process->run("adb shell settings get global animator_duration_scale",dev).simplified());
+    //ui->current_transition->setText("Current: " + process->run("adb shell settings get global transition_animation_scale",dev).simplified());
+    //ui->current_window->setText("Current: " + process->run("adb shell settings get global window_animation_scale",dev).simplified());
     //ui->lineEdit_transition->clear();
     //ui->lineEdit_window->clear();
     //ui->lineEdit_animator->clear();
@@ -181,52 +181,52 @@ void sp_vibrate::refresh()
 
 void sp_vibrate::setText_all(QString s)
 {
-    ui->current_all->setText("当前：" + s.simplified());
+    ui->current_all->setText("Current: " + s.simplified());
 }
 
 void sp_vibrate::setText_all_haptics(QString s)
 {
-    ui->current_all_haptic->setText("当前：" + s.simplified());
+    ui->current_all_haptic->setText("Current: " + s.simplified());
 }
 
 void sp_vibrate::setText_all_charge(QString s)
 {
-    ui->current_all_charge->setText("当前：" + s.simplified());
+    ui->current_all_charge->setText("Current: " + s.simplified());
 }
 
 void sp_vibrate::setText_all_ring(QString s)
 {
-    ui->current_all_ring->setText("当前：" + s.simplified());
+    ui->current_all_ring->setText("Current: " + s.simplified());
 }
 
 void sp_vibrate::setText_level_haptics(QString s)
 {
-    ui->current_haptic->setText("当前：" + s.simplified());
+    ui->current_haptic->setText("Current: " + s.simplified());
 }
 
 void sp_vibrate::setText_level_haptics_hardware(QString s)
 {
-    ui->current_haptic_hardware->setText("当前：" + s.simplified());
+    ui->current_haptic_hardware->setText("Current: " + s.simplified());
 }
 
 void sp_vibrate::setText_level_alarm(QString s)
 {
-    ui->current_alarm->setText("当前：" + s.simplified());
+    ui->current_alarm->setText("Current: " + s.simplified());
 }
 
 void sp_vibrate::setText_level_media(QString s)
 {
-    ui->current_media->setText("当前：" + s.simplified());
+    ui->current_media->setText("Current: " + s.simplified());
 }
 
 void sp_vibrate::setText_level_notification(QString s)
 {
-    ui->current_notification->setText("当前：" + s.simplified());
+    ui->current_notification->setText("Current: " + s.simplified());
 }
 
 void sp_vibrate::setText_level_ring(QString s)
 {
-    ui->current_ring->setText("当前：" + s.simplified());
+    ui->current_ring->setText("Current: " + s.simplified());
 }
 
 void sp_vibrate::on_pushButton_all_clicked()

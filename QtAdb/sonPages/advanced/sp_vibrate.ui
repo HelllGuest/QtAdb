@@ -113,7 +113,7 @@ image: url(:/ico/image/ico/volume-vibrate-line.svg);</string>
 border:0px solid #BDBDBD;</string>
             </property>
             <property name="text">
-             <string>分级调节震动强度</string>
+             <string>Vibration Intensity Adjustment</string>
             </property>
            </widget>
           </item>
@@ -162,7 +162,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>震动总开关</string>
+                   <string>Vibration Master Switch</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -193,7 +193,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>触感震动开关</string>
+                   <string>Haptic Feedback Switch</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -224,7 +224,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>响铃震动开关</string>
+                   <string>Ringtone Vibration Switch</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -255,7 +255,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>充电震动开关</string>
+                   <string>Charging Vibration Switch</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -286,7 +286,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>触感震动强度</string>
+                   <string>Haptic Intensity</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -317,7 +317,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>硬件触感震动强度</string>
+                   <string>Hardware Haptic Intensity</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -348,7 +348,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>通知震动强度</string>
+                   <string>Notification Intensity</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -379,7 +379,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>闹钟震动强度</string>
+                   <string>Alarm Intensity</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -410,7 +410,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>媒体震动强度</string>
+                   <string>Media Intensity</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -441,7 +441,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>铃声震动强度</string>
+                   <string>Ringtone Intensity</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -476,7 +476,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>未知</string>
+                   <string>Unknown</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -507,7 +507,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>未知</string>
+                   <string>Unknown</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -538,7 +538,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>未知</string>
+                   <string>Unknown</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -569,7 +569,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>未知</string>
+                   <string>Unknown</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -600,7 +600,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>未知</string>
+                   <string>Unknown</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -631,7 +631,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>未知</string>
+                   <string>Unknown</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -662,7 +662,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>未知</string>
+                   <string>Unknown</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -693,7 +693,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>未知</string>
+                   <string>Unknown</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -724,7 +724,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>未知</string>
+                   <string>Unknown</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -755,7 +755,7 @@ border:0px solid #BDBDBD;</string>
                    <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
                   </property>
                   <property name="text">
-                   <string>未知</string>
+                   <string>Unknown</string>
                   </property>
                   <property name="alignment">
                    <set>Qt::AlignCenter</set>
@@ -1473,7 +1473,7 @@ QPushButton:hover{background-color:rgba(255,255,255,0.7);}
 QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
             </property>
             <property name="text">
-             <string>类原生的默认强度等级为0~3 | 定制ROM请自行尝试</string>
+             <string>Default intensity level for AOSP-like is 0~3 | Please test for Custom ROMs</string>
             </property>
            </widget>
           </item>

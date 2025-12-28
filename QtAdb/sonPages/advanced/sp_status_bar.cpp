@@ -94,40 +94,40 @@ void sp_status_bar::on_pushButton_hide_clicked()
     process->run(cmd,dev);
     refreshBtns();
 
-    QMessageBox::information(NULL, "隐藏图标","已隐藏选中图标");
+    QMessageBox::information(NULL, "Hide Icons", "Selected icons hidden");
 }
 
 
 void sp_status_bar::on_pushButton_restore_clicked()
 {
     process->run("adb shell settings put secure icon_blacklist null",dev);
-    QMessageBox::information(NULL, "取消隐藏图标","状态栏图标已全部取消隐藏");
+    QMessageBox::information(NULL, "Unhide Icons", "All status bar icons unhidden");
 }
 
 void sp_status_bar::on_hide_status_clicked()
 {
     process->run("adb shell settings put global policy_control immersive.status=*",dev);
-    QMessageBox::information(NULL, "隐藏状态栏","已隐藏状态栏");
+    QMessageBox::information(NULL, "Hide Status Bar", "Status bar hidden");
 }
 
 
 void sp_status_bar::on_hide_navigation_clicked()
 {
     process->run("adb shell settings put global policy_control immersive.navigation=*",dev);
-    QMessageBox::information(NULL, "隐藏导航栏","已隐藏导航栏");
+    QMessageBox::information(NULL, "Hide Nav Bar", "Navigation bar hidden");
 }
 
 void sp_status_bar::on_hide_restore_clicked()
 {
     //adb shell settings put global policy_control null
     process->run("adb shell settings put global policy_control null",dev);
-    QMessageBox::information(NULL, "重置","已将状态栏与导航栏取消隐藏");
+    QMessageBox::information(NULL, "Reset", "Status bar and navigation bar unhidden");
 }
 
 void sp_status_bar::on_pushButton_2_clicked()
 {
     process->run("adb shell settings put global policy_control immersive.full=*",dev);
-    QMessageBox::information(NULL, "同时隐藏","已将导航栏与状态栏同时全局隐藏");
+    QMessageBox::information(NULL, "Hide Both", "Both navigation bar and status bar globally hidden");
 }
 
 void sp_status_bar::refreshBtns()

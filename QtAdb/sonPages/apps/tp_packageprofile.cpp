@@ -7,7 +7,7 @@ tp_packageProfile::tp_packageProfile(QWidget *parent ,QString packageName) :
 {
     ui->setupUi(this);
 
-    this->setWindowTitle("软件包 ' "+packageName+" '");
+    this->setWindowTitle("Package ' "+packageName+" '");
     name = packageName;
     explainer = new textExplainer();
     process = new adbProcess();
@@ -57,7 +57,7 @@ void tp_packageProfile::on_uninstall_clicked()
 {
     if(uninstall_clicked)
     {
-        ui->tips->setText("已执行「卸载」命令，本窗口将关闭");
+        ui->tips->setText("'Uninstall' command executed, window will close");
 
         QString cmd = "adb shell pm uninstall ";
         cmd.append(name);
@@ -70,7 +70,7 @@ void tp_packageProfile::on_uninstall_clicked()
     }
     else
     {
-        ui->tips->setText("再次点击以卸载，卸载后本窗口将关闭");
+        ui->tips->setText("Click again to uninstall, window will close after uninstallation");
         uninstall_clicked = true;
     }
 }
@@ -80,7 +80,7 @@ void tp_packageProfile::on_clear_clicked()
 {
     if(clear_clicked)
     {
-        ui->tips->setText("已执行「清除应用数据」命令");
+        ui->tips->setText("'Clear Data' command executed");
 
         QString cmd = "adb shell pm clear ";
         cmd.append(name);
@@ -90,7 +90,7 @@ void tp_packageProfile::on_clear_clicked()
     }
     else
     {
-        ui->tips->setText("再次点击以清除");
+        ui->tips->setText("Click again to clear");
         clear_clicked = true;
     }
 }
@@ -100,7 +100,7 @@ void tp_packageProfile::on_enable_clicked()
 {
     if(enable_clicked)
     {
-        ui->tips->setText("已执行「启用」命令");
+        ui->tips->setText("'Enable' command executed");
 
         QString cmd = "adb shell pm enable ";
         cmd.append(name);
@@ -112,7 +112,7 @@ void tp_packageProfile::on_enable_clicked()
     }
     else
     {
-        ui->tips->setText("再次点击以启用");
+        ui->tips->setText("Click again to enable");
         enable_clicked = true;
     }
 }
@@ -122,7 +122,7 @@ void tp_packageProfile::on_disable_clicked()
 {
     if(disable_clicked)
     {
-        ui->tips->setText("已执行「停用」命令");
+        ui->tips->setText("'Disable' command executed");
 
         QString cmd = "adb shell pm disable-user ";
         cmd.append(name);
@@ -134,7 +134,7 @@ void tp_packageProfile::on_disable_clicked()
     }
     else
     {
-        ui->tips->setText("再次点击以停用");
+        ui->tips->setText("Click again to disable");
         disable_clicked = true;
     }
 

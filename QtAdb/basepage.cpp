@@ -19,7 +19,7 @@ basePage::basePage(QWidget *parent) :
     shadowEffect->setBlurRadius(10);*/
 
     //ui->listWidget->setGraphicsEffect(shadowEffect);
-/*******原来的
+/*******Original
     ui->listWidget->setStyleSheet("QListWidget{background-color:rgba(255,255,255,0);border-width:1px;border-radius:4px;outline:0px;}"
                                   "QListView::item:hover {"
                                   "background-color: rgba(250, 250, 250, 0.9);"
@@ -75,10 +75,10 @@ basePage::basePage(QWidget *parent) :
     */
 
     connect(ui->listWidget,SIGNAL(currentRowChanged(int)),this,SLOT(slot_createSonPage(int)));
-    /*透明度动画
-    exitOpacity = new QGraphicsOpacityEffect (this);//创建QGraphicsOpacityEffect对象关联控件ui.widgetProcess
-    exitOpacity->setOpacity(1);//设置透明度为0，隐藏控件
-    this->setGraphicsEffect(exitOpacity);//控件添加绘图效果*/
+    /*Transparency animation
+    exitOpacity = new QGraphicsOpacityEffect (this);//Create QGraphicsOpacityEffect object associated with control ui.widgetProcess
+    exitOpacity->setOpacity(1);//Set opacity to 0 to hide control
+    this->setGraphicsEffect(exitOpacity);//Add graphics effect to control*/
 
 }
 

@@ -113,7 +113,7 @@ image: url(:/ico/image/ico/code-s-slash-line.svg);</string>
 border:0px solid #BDBDBD;</string>
             </property>
             <property name="text">
-             <string>运行自定义命令</string>
+             <string>Run Custom Command</string>
             </property>
            </widget>
           </item>
@@ -150,7 +150,7 @@ background-color: rgba(255, 255, 255, 0);</string>
            <string/>
           </property>
           <property name="placeholderText">
-           <string>请输入命令</string>
+           <string>Enter command</string>
           </property>
          </widget>
         </item>
@@ -166,7 +166,7 @@ background-color: rgba(255, 255, 255, 0);</string>
            <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
           </property>
           <property name="text">
-           <string>其实更推荐点击上方的终端按钮，拉起命令行直接执行</string>
+           <string>It's recommended to click the terminal button above to launch command line directly</string>
           </property>
           <property name="alignment">
            <set>Qt::AlignCenter</set>

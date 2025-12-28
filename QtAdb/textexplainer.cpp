@@ -86,7 +86,7 @@ QList<device> textExplainer::getDevList_windows(QString tmpStr)
         qDebug() << "dev.state=" <<  dev.state;
         //qDebug() << "*tmplist[" << i << "] =" <<  tmpList[i];
         qDebug() << "Bug#01 is not here!3";
-        if(dev.state == "[未响应]")
+        if(dev.state == "[Offline]")
         {
             dev.transport_id = tmp[2];
 
@@ -97,7 +97,7 @@ QList<device> textExplainer::getDevList_windows(QString tmpStr)
             devList.append(dev);
             continue;
         }
-        if(dev.state == "[未授权]")
+        if(dev.state == "[Unauthorized]")
         {
             dev.transport_id = tmp[2];
 
@@ -164,100 +164,100 @@ bool textExplainer::explainError(QString err)
     qDebug() << "err = " << err;
     err = err.simplified();
 
-    /*普通*/
+    /* Normal */
     if(err.contains("No such file or directory"))
     {
         qDebug() << "into if";
-        showMsgBox("失败"," · 应用未安装 \n · 应用安装后未首次运行");
+        showMsgBox("Failed", " · App not installed \n · App not run after installation");
     }
     else if(err.contains("Permission denied"))
     {
-        showMsgBox("失败"," · 请先运行应用");
+        showMsgBox("Failed", " · Please run the app first");
     }
-    /*启动*/
+    /* Start */
     else if(err.contains("daemon not running")){}
     else if(err.contains("daemon started successfully")){}
     else if(err.contains("doesn't match this client")){}
-    /*软件包*/
+    /* Package */
     else if(err.contains("install requires an argument"))
     {
-        showMsgBox("提示"," · 请先选择安装包");
+        showMsgBox("Tip", " · Please select an installation package first");
     }
     else if(err.contains("failed to install") && err.contains("cmd: not found"))
     {
-        showMsgBox("错误"," · 当前设备状态无法安装应用");
+        showMsgBox("Error", " · Cannot install app in current device state");
     }
     else if(err.contains("Shell cannot change component state for") && err.contains("cmd: not found"))
     {
-        showMsgBox("错误"," · 无法执行该指令");
+        showMsgBox("Error", " · Cannot execute this command");
     }
-    /*用户*/
+    /* User */
     else if(err.contains("couldn't remove user id 0"))
     {
-        showMsgBox("无法操作"," · 无法删除默认用户");
+        showMsgBox("Operation Failed", " · Cannot remove default user");
     }
     else if(err.contains("no user id specified"))
     {
-        showMsgBox("未选择"," · 请先选择一个用户");
+        showMsgBox("Not Selected", " · Please select a user first");
     }
-    /* 设备管理员 */
+    /* Device Admin */
     else if(err.contains("Not allowed to set the device owner because there are already several users on the device"))
     {
-        showMsgBox("失败"," · 请先清除所有用户并关闭多用户模式  \n · 可在「软件包管理器」-「用户」中查看并删除用户  \n");
+        showMsgBox("Failed", " · Please remove all users and disable multi-user mode \n · You can view and delete users in 'Package Manager' - 'Users' \n");
     }
     else if(err.contains("Unknown admin"))
     {
-        showMsgBox("失败"," · 设备管理员应用未安装");
+        showMsgBox("Failed", " · Device administrator app not installed");
     }
     else if(err.contains("Not allowed to set the device owner because there are already some accounts on the device"))
     {
-        showMsgBox("失败"," · 请先退出所有账户  \n · 可在「其它」-「账户」中查看设备中的账户  \n · 或在设备设置中查看并退出账户  \n");
+        showMsgBox("Failed", " · Please log out of all accounts \n · You can view accounts in 'Others' - 'Accounts' \n · Or view and log out in device settings \n");
     }
     else if(err.contains("Trying to set the device owner, but device owner is already set."))
     {
-        showMsgBox("失败"," · 存在冲突的设备管理员应用");
+        showMsgBox("Failed", " · Conflicting device administrator app exists");
     }
-    /*无线调试*/
+    /* Wireless Debugging */
     //No pairing code provided
     else if(err.contains("No pairing code provided"))
     {
-        showMsgBox("失败"," · 请输入配对码");
+        showMsgBox("Failed", " · Please enter pairing code");
     }
     /*recovery*/
     else if(err.contains("cmd: not found"))
     {
-        showMsgBox("错误"," · 当前设备状态无法执行该命令\n · 请确认当前设备状态（开机、REC等）能否执行该操作");
+        showMsgBox("Error", " · Cannot execute this command in current device state\n · Please check if current device state (Boot, REC, etc.) supports this operation");
     }
     else if(err.contains("dpm: not found"))
     {
-        showMsgBox("错误"," · 当前设备状态无法执行该命令\n · 请确认当前设备状态（开机、REC等）能否执行该操作");
+        showMsgBox("Error", " · Cannot execute this command in current device state\n · Please check if current device state (Boot, REC, etc.) supports this operation");
     }
     else if(err.contains("am: not found"))
     {
-        showMsgBox("错误"," · 当前设备状态无法执行该命令\n · 请确认当前设备状态（开机、REC等）能否执行该操作");
+        showMsgBox("Error", " · Cannot execute this command in current device state\n · Please check if current device state (Boot, REC, etc.) supports this operation");
     }
     else if(err.contains("input: not found"))
     {
-        showMsgBox("错误"," · 当前设备状态无法执行该命令\n · 请确认当前设备状态（开机、REC等）能否执行该操作");
+        showMsgBox("Error", " · Cannot execute this command in current device state\n · Please check if current device state (Boot, REC, etc.) supports this operation");
     }
-    /*其他情况*/
+    /* Other cases */
     else if(err.contains("could not start server"))
     {
-        //showMsgBox("提示"," · 程序上次运行时异常退出，您可以反馈此问题");
+        //showMsgBox("Tip", " · The program exited abnormally last time, you can report this issue");
         //noticeWidget *notWgt = new noticeWidget(nullptr);
-        //notWgt->popUp("上次运行时疑似异常退出？您可以反馈此问题！");
+        //notWgt->popUp("The program exited abnormally last time? You can report this issue!");
     }
     else if(err.contains("Done"))
     {
-        showMsgBox("完成"," · 成功\n · 你之所以会看到这条提示，是因为ADB本身将成功的消息以错误输出方式输出\n · 您无需关注此错误");
+        showMsgBox("Done", " · Success\n · You see this message because ADB output success message as error output\n · You can ignore this error");
     }
     else if(err.contains("Bad arguments"))
     {
-        showMsgBox("错误"," · 参数有误");
+        showMsgBox("Error", " · Invalid arguments");
     }
     else
     {
-        showMsgBox("错误"," · 未知错误！\n" + err +"\n · 若此处出现并不完整的报错或一大串包含 '.android.os'、'java' 等字样的错误，您可以视情况忽视它，并查阅另一条报错\n");
+        showMsgBox("Error", " · Unknown error!\n" + err +"\n · If you see incomplete error or a large chunk of error containing '.android.os', 'java', etc., you can ignore it and check another error message\n");
     }
 
     qDebug() << "<<<<<<<<<<<<<<<<ERROR>>>>>>>>>>>>>>>>" << "\n" << err;
@@ -269,10 +269,10 @@ bool textExplainer::explainOutput(QString op, bool thread)
     //qDebug() << "output = " << op;
     op = op.simplified();
 
-    /*普通*/
+    /* Normal */
     if(op.contains("No such file or directory") && thread == false)
     {
-        showMsgBox("失败"," · 应用未安装 \n · 应用安装后未首次运行");
+        showMsgBox("Failed", " · App not installed \n · App not run after installation");
     }
     //qDebug() << "+++++++++++++++++Output+++++++++++++++++" << "\n" << op;
     return true;
@@ -296,25 +296,25 @@ QString textExplainer::setState(QString state)
 {
     if(state == "offline")
     {
-        return "[未响应]";
+        return "[Offline]";
     }
     else if(state == "device")
     {
-        return "[开机]";
+        return "[Device]";
     }
     else if(state == "recovery")
     {
-        return "[REC]";
+        return "[Recovery]";
     }
     else if(state == "sideload")
     {
-        return "[侧载]";
+        return "[Sideload]";
     }
     else if(state == "unauthorized")
     {
-        return "[未授权]";
+        return "[Unauthorized]";
     }
-    return "[未知]";
+    return "[Unknown]";
 }
 /*
 void textExplainer::slot_get_words_after(QString s, QString k)
@@ -352,7 +352,7 @@ QStringList textExplainer::explainAccounts(QString s)
         if(!tmpList.isEmpty())
         {
             QString num = QString::number(i-1);
-            tmpList[0] = tmpList[0].replace("Accounts:", "属于用户" + num + "的账户数量为：");
+            tmpList[0] = tmpList[0].replace("Accounts:", "Account count for user " + num + ": ");
         }
 
         qDebug() << "tmpList =" << tmpList;

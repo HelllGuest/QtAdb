@@ -89,7 +89,7 @@ border:0px solid #BDBDBD;</string>
 background-color: rgba(255, 255, 255, 0);</string>
             </property>
             <property name="text">
-             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:18pt;&quot;&gt;更改分辨率&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:18pt;&quot;&gt;Change Resolution&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
             </property>
            </widget>
           </item>
@@ -124,7 +124,7 @@ background-color: rgba(255, 255, 255, 0);</string>
              <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
             </property>
             <property name="text">
-             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;分辨率&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Resolution&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignCenter</set>
@@ -155,7 +155,7 @@ background-color: rgba(255, 255, 255, 0);</string>
              <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
             </property>
             <property name="text">
-             <string>未知</string>
+             <string>Unknown</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignCenter</set>
@@ -193,7 +193,7 @@ background-color: rgba(255, 255, 255, 0);</string>
              <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
             </property>
             <property name="text">
-             <string>修改为</string>
+             <string>Change To</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignCenter</set>
@@ -224,7 +224,7 @@ background-color: rgba(255, 255, 255, 0);</string>
              <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
             </property>
             <property name="text">
-             <string>宽</string>
+             <string>Width</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignCenter</set>
@@ -296,7 +296,7 @@ background-color: rgba(255, 255, 255, 0);</string>
              <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
             </property>
             <property name="text">
-             <string>高</string>
+             <string>Height</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignCenter</set>

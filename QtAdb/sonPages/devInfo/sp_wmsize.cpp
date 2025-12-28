@@ -92,7 +92,7 @@ sp_wmsize::~sp_wmsize()
 void sp_wmsize::setWmInfo()
 {
     //qDebug() << "dve of sonPage = " << dev.addr;
-    QString profile = process->run("adb shell wm size", dev).replace("Physical size", "默认").replace("Override size","当前").simplified();
+    QString profile = process->run("adb shell wm size", dev).replace("Physical size", "Physical").replace("Override size","Current").simplified();
     //qDebug() << "02" << profile;
     ui->dpiInfo->setText(profile);
 }
@@ -108,15 +108,15 @@ void sp_wmsize::on_runBtn_clicked()
         //qDebug() << output;
 
         refresh();
-        ui->lineEdit->setPlaceholderText("已修改");
-        ui->lineEdit_2->setPlaceholderText("已修改");
+        ui->lineEdit->setPlaceholderText("Modified");
+        ui->lineEdit_2->setPlaceholderText("Modified");
     }
     else if(!ui->lineEdit->text().toInt() || !ui->lineEdit_2->text().toInt())
     {
         ui->lineEdit->clear();
         ui->lineEdit_2->clear();
-        ui->lineEdit->setPlaceholderText("输入无效");
-        ui->lineEdit_2->setPlaceholderText("输入无效");
+        ui->lineEdit->setPlaceholderText("Invalid");
+        ui->lineEdit_2->setPlaceholderText("Invalid");
     }
     else
     {
