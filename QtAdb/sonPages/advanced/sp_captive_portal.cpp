@@ -85,7 +85,7 @@ void sp_captive_portal::refresh()
     }
 
 
-    ui->comboBox->setPlaceholderText("服务器未选择");
+    ui->comboBox->setPlaceholderText("Server Not Selected");
     ui->comboBox->setCurrentIndex(-1);
 }
 
@@ -93,7 +93,7 @@ void sp_captive_portal::on_modify_clicked()
 {
     if(ui->comboBox->currentIndex() >= 0)
     {
-        QMessageBox::StandardButton result=QMessageBox::question(NULL, "修改","您确定要将验证服务器修改为" + ui->comboBox->currentText() + "吗？");
+        QMessageBox::StandardButton result=QMessageBox::question(NULL, "Modify", "Are you sure you want to change the captive portal server to " + ui->comboBox->currentText() + "?");
         if(result)
         {
                 QString ver = ui->android_version->text().simplified().simplified()[0];
@@ -118,7 +118,7 @@ void sp_captive_portal::on_modify_clicked()
                     process->run(cmd_http, dev);
                     process->run(cmd_https,dev);
                 }
-                QMessageBox::information(NULL, "修改","已修改");
+                QMessageBox::information(NULL, "Modify", "Modified");
 
 
             refresh();
@@ -126,13 +126,13 @@ void sp_captive_portal::on_modify_clicked()
     }
     else
     {
-        ui->comboBox->setPlaceholderText("服务器未选择");
+        ui->comboBox->setPlaceholderText("Server Not Selected");
     }
 }
 
 void sp_captive_portal::on_restore_clicked()
 {
-    QMessageBox::StandardButton result=QMessageBox::question(NULL, "重置","您确定要重置吗？");
+    QMessageBox::StandardButton result=QMessageBox::question(NULL, "Reset", "Are you sure you want to reset?");
 
     if(result)
     {
@@ -150,14 +150,14 @@ void sp_captive_portal::on_restore_clicked()
             process->run(cmd_http, dev);
             process->run(cmd_https,dev);
         }
-        QMessageBox::information(NULL, "重置","已重置");
+        QMessageBox::information(NULL, "Reset", "Reset");
         refresh();
     }
 }
 
 
 
-//屎山
+// Messy code
 void sp_captive_portal::on_delete_directly_clicked()
 {
 

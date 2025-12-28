@@ -1,0 +1,4 @@
+QtAdb/mainwindow.cpp:void MainWindow::refreshDevList()                   //方法：刷新设备列表
+QtAdb/mainwindow.cpp:    msgBox->setText("· 已尝试连接，请刷新设备列表并选择WSA\n· 请谨慎对WSA使用某些功能");
+QtAdb/mainwindow.ui:                 <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;刷新设备列表&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+QtAdb/sonPages/recovery/sp_recovery.cpp:    ui->tips->setText("设备将退出侧载模式，请刷新设备列表以返回");

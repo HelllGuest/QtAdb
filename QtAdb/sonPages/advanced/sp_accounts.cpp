@@ -91,13 +91,13 @@ void sp_accounts::on_pushButton_clicked()
 {
     /*
     QString user_id = explainer->get_words_before(explainer->get_words_after(ui->listView->model()->data(ui->listView->currentIndex()).toString(), "{"), ":");
-    QMessageBox::StandardButton result=QMessageBox::question(NULL, "删除用户","您确定要删除用户吗？");
+    QMessageBox::StandardButton result=QMessageBox::question(NULL, "Delete User", "Are you sure you want to delete this user?");
     qDebug() << "result =" << result;
     if(result == QMessageBox::Yes)
     {
         if(user_id == "Users")
         {
-            QMessageBox::information(NULL, "选择错误","请选择一个用户，而不是标题");
+            QMessageBox::information(NULL, "Selection Error", "Please select a user, not the title");
         }
         else
         {

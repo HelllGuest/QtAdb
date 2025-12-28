@@ -78,11 +78,11 @@ animationWidget* sonPageManager::createSonPageFor_activator(QWidget *parent, int
         sp_activator *page = new sp_activator(parent);
         page->setDev(dev);
         page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/brevent.png);",
-                    "激活 黑阈",
-                    "黑阈™不需要 root 也不需要解锁，能有效防止恶意应用在后台运行，从而让手机流畅省电。\n"
-                    "黑阈主要采取以下手段来限制应用后台：\n"
-                    "1. 停用状态。应用处于停用状态时，不会收到 Android 系统及 GMS 发送的广播，从而避免“被动运行”。\n"
-                    "2. 待机。待机以后，应用无法访问网络，执行任务与同步等。这减少Android 系统被动运行该应用，同时即使运行也减少其网络活动。\n",
+                    "Activate Brevent",
+                    "Brevent™ does not require root or unlocking bootloader. It can effectively prevent malicious apps from running in the background, making your phone smooth and battery-saving.\n"
+                    "Brevent mainly uses the following methods to limit background apps:\n"
+                    "1. Disabled state. When an app is in the disabled state, it will not receive broadcasts sent by the Android system and GMS, thereby avoiding 'passive running'.\n"
+                    "2. Standby. After standby, the app cannot access the network, execute tasks, sync, etc. This reduces the passive running of the app by the Android system, and even if it runs, its network activity is reduced.\n",
                     "adb -d shell sh /data/data/me.piebridge.brevent/brevent.sh");
         return page;
         break;
@@ -92,11 +92,11 @@ animationWidget* sonPageManager::createSonPageFor_activator(QWidget *parent, int
         sp_activator *page = new sp_activator(parent);
         page->setDev(dev);
         page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/icebox.png);",
-                    "激活 冰箱 - 设备管理员",
-                    "使用**设备管理器**模式激活冰箱前，请按下列步骤操作：\n"
-                    "1. 确保手机上已安装冰箱，删除屏幕锁，索尼手机取出 SIM 卡，MIUI 开启「USB 调试（安全设置）」并关闭「MIUI 优化」\n"
-                    "2. **请退出所有帐号**，如小米帐号、华为帐号、Google 帐号等，激活后可以再重新登录。可前往QtAdb的[其它] -> [帐户]查看并删除账号。\n"
-                    "3. **请删除所有用户**，包括手机分身等，可前往QtAdb的[软件包管理器] -> [用户]中查看现有用户。\n",
+                    "Activate IceBox - Device Admin",
+                    "Before activating IceBox using **Device Admin** mode, please follow these steps:\n"
+                    "1. Ensure IceBox is installed on the phone, remove screen lock, remove SIM card for Sony phones, turn on 'USB Debugging (Security Settings)' and turn off 'MIUI Optimization' for MIUI.\n"
+                    "2. **Please log out of all accounts**, such as Xiaomi account, Huawei account, Google account, etc. You can log in again after activation. You can go to QtAdb's [Others] -> [Accounts] to view and delete accounts.\n"
+                    "3. **Please delete all users**, including Second Space, etc. You can go to QtAdb's [Package Manager] -> [Users] to view existing users.\n",
                     "adb shell dpm set-device-owner com.catchingnow.icebox/.receiver.DPMReceiver");
         return page;
         break;
@@ -106,11 +106,11 @@ animationWidget* sonPageManager::createSonPageFor_activator(QWidget *parent, int
         sp_activator *page = new sp_activator(parent);
         page->setDev(dev);
         page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/icebox.png);",
-                    "激活 冰箱 - 普通模式",
-                    "如果您未能成功配置设备管理员模式的冰箱，则可以考虑使用普通 ADB 模式。\n"
-                    "- 优点：无需删除帐号等复杂步骤，直接使用\n"
-                    "- 缺点：每次重启手机后必须要重新激活，否则无法冻结解冻 App\n"
-                    "- 激活后需保持 USB 调试始终打开，设置 USB 连接设置为「仅充电」（MIUI 需开启「USB 调试（安全设置）」）\n",
+                    "Activate IceBox - Normal Mode",
+                    "If you failed to configure IceBox in Device Admin mode, you can consider using normal ADB mode.\n"
+                    "- Pros: No need for complex steps like deleting accounts, direct use\n"
+                    "- Cons: Must be reactivated after every phone reboot, otherwise apps cannot be frozen/unfrozen\n"
+                    "- Keep USB debugging always on after activation, set USB connection to 'Charge Only' (MIUI needs to enable 'USB Debugging (Security Settings)')\n",
                     "adb shell sh /sdcard/Android/data/com.catchingnow.icebox/files/start.sh");
         return page;
         break;
@@ -119,11 +119,11 @@ animationWidget* sonPageManager::createSonPageFor_activator(QWidget *parent, int
     {
         sp_activator *page = new sp_activator(parent);
         page->setDev(dev);
-        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/blackroom.png);", "激活 小黑屋 - 设备管理员",
-                    "使用**设备管理器**模式激活小黑屋前，注意以下事项：\n"
-                    "1. 打开手机开发者选项与 USB 调试，将 USB 连接设置为「仅充电」（小米手机需开启开发者选项「USB 调试（安全设置）」）。\n"
-                    "2. **请退出所有帐号**，如小米帐号、华为帐号、Google 帐号等，激活后可以再重新登录。可前往QtAdb的[其它] -> [帐户]查看并删除账号。\n"
-                    "3. **请删除所有用户**，包括手机分身等，可前往QtAdb的[软件包管理器] -> [用户]中查看现有用户。\n",
+        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/blackroom.png);", "Activate StopApp - Device Admin",
+                    "Before activating StopApp using **Device Admin** mode, please note the following:\n"
+                    "1. Turn on Developer Options and USB Debugging on the phone, set USB connection to 'Charge Only' (Xiaomi phones need to enable 'USB Debugging (Security Settings)' in Developer Options).\n"
+                    "2. **Please log out of all accounts**, such as Xiaomi account, Huawei account, Google account, etc. You can log in again after activation. You can go to QtAdb's [Others] -> [Accounts] to view and delete accounts.\n"
+                    "3. **Please delete all users**, including Second Space, etc. You can go to QtAdb's [Package Manager] -> [Users] to view existing users.\n",
                     "adb shell dpm set-device-owner web1n.stopapp/.receiver.AdminReceiver");
         return page;
         break;
@@ -133,14 +133,14 @@ animationWidget* sonPageManager::createSonPageFor_activator(QWidget *parent, int
         sp_activator *page = new sp_activator(parent);
         page->setDev(dev);
         page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/blackroom.png);",
-                    "激活 小黑屋 - 麦克斯韦妖",
-                    "麦克斯韦妖是小黑屋的一款冻结模式。借助它，小黑屋可以免 Root 权限冻结应用程序。  \n"
-                    "麦克斯韦妖引擎与 ROM 的兼容性很好，不会出现设备管理员模式与 ROM 之间的一些兼容性问题。  \n"
-                    "**麦克斯韦妖优点**  \n"
-                    "- 无需移除账号与用户等操作，激活成功率极高。  \n"
-                    "- 冻结速度快，点击即冻结。  \n\n"
-                    "**麦克斯韦妖缺点**  \n"
-                    "- 关机后即失效，因此每次开机需要重新激活。若不重新激活将无法打开已冻结 app。  \n",
+                    "Activate StopApp - Maxwell Demon",
+                    "Maxwell Demon is a freezing mode of StopApp. With it, StopApp can freeze applications without Root permission.  \n"
+                    "The Maxwell Demon engine has good compatibility with ROMs and will not have compatibility issues between Device Admin mode and ROMs.  \n"
+                    "**Maxwell Demon Pros**  \n"
+                    "- No need to remove accounts and users, extremely high activation success rate.  \n"
+                    "- Fast freezing speed, freeze upon click.  \n\n"
+                    "**Maxwell Demon Cons**  \n"
+                    "- Invalid after shutdown, so it needs to be reactivated every time you turn on the phone. If not reactivated, frozen apps cannot be opened.  \n",
                     "adb shell sh /storage/emulated/0/Android/data/web1n.stopapp/files/starter.sh");
         return page;
         break;
@@ -149,16 +149,16 @@ animationWidget* sonPageManager::createSonPageFor_activator(QWidget *parent, int
     {
         sp_activator *page = new sp_activator(parent);
         page->setDev(dev);
-        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/shizuku.png);", "激活 Shizuku",
-                    "Android 11 及以上支持无线调试，您可以直接在设备上启动 Shizuku。  \n"
-                    "对于未 root 设备，则需要借助 adb 启动。  \n"
-                    "**请注意**  \n"
-                    "- 设备重新启动后需要再次连接电脑。  \n"
-                    "在一些定制系统上 Shizuku 可能会随机停止，此时:  \n\n"
-                    "- 不要关闭“USB 调试”及“开发者选项”  \n"
-                    "- 保证在连接电脑期间 USB 使用模式不变。通常的做法是在“开发者选项”中将 USB 使用模式改为“仅充电”  \n"
-                    "- 连接 USB 后，若弹出类似“是否允许访问文件”的对话框，请不要点击它，因为点击后 USB 使用模式会发生变化。  \n"
-                    "- Sony 设备不要点击连接 USB 后弹出的对话框。  \n",
+        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/shizuku.png);", "Activate Shizuku",
+                    "Android 11 and above support wireless debugging, you can start Shizuku directly on the device.  \n"
+                    "For unrooted devices, you need to use adb to start it.  \n"
+                    "**Please Note**  \n"
+                    "- You need to connect to the computer again after the device restarts.  \n"
+                    "Shizuku may stop randomly on some custom systems, in this case:  \n\n"
+                    "- Do not turn off 'USB Debugging' and 'Developer Options'  \n"
+                    "- Ensure that the USB usage mode does not change during connection to the computer. The usual practice is to change the USB usage mode to 'Charge Only' in 'Developer Options'  \n"
+                    "- After connecting USB, if a dialog box like 'Allow access to files' pops up, please do not click it, because clicking it will change the USB usage mode.  \n"
+                    "- Do not click the dialog box that pops up after connecting USB on Sony devices.  \n",
                     "adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh");
         return page;
         break;
@@ -167,11 +167,11 @@ animationWidget* sonPageManager::createSonPageFor_activator(QWidget *parent, int
     {
         sp_activator *page = new sp_activator(parent);
         page->setDev(dev);
-        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/blackhole.png);", "激活 黑洞",
-                    "**黑洞**已在各大平台下架且无法找到帮助文档。  \n"
-                    "但您仍可通过 QtAdb 激活它的设备管理员模式。  \n"
-                    "**请退出所有帐号**，如小米帐号、华为帐号、Google 帐号等，激活后可以再重新登录。可前往QtAdb的[其它] -> [帐户]查看并删除账号。  \n"
-                    "**请删除所有用户**，包括手机分身等，可前往QtAdb的[软件包管理器] -> [用户]中查看现有用户。  \n",
+        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/blackhole.png);", "Activate BlackHole",
+                    "**BlackHole** has been removed from major platforms and help documents cannot be found.  \n"
+                    "But you can still activate its Device Admin mode through QtAdb.  \n"
+                    "**Please log out of all accounts**, such as Xiaomi account, Huawei account, Google account, etc. You can log in again after activation. You can go to QtAdb's [Others] -> [Accounts] to view and delete accounts.  \n"
+                    "**Please delete all users**, including Second Space, etc. You can go to QtAdb's [Package Manager] -> [Users] to view existing users.  \n",
                     "adb shell dpm set-device-owner com.hld.apurikakusu/.receiver.DPMReceiver");
         return page;
         break;
@@ -180,14 +180,14 @@ animationWidget* sonPageManager::createSonPageFor_activator(QWidget *parent, int
     {
         sp_activator *page = new sp_activator(parent);
         page->setDev(dev);
-        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/taichi.png);", "激活 太极",
-                    "**阴阳之门的用途**  \n"
-                    "1. 可以大幅优化 太极 创建应用和升级应用的流程；不再需要手动确认，整个流程可以一气呵成。  \n"
-                    "2. 额外提供类似冰箱的冻结功能；可以冻结和隐藏应用。  \n\n"
-                    "**注意事项**  \n"
-                    "1. 首先确保您已安装太极。  \n"
-                    "2. **请退出所有帐号**，如小米帐号、华为帐号、Google 帐号等，激活后可以再重新登录。可前往QtAdb的[其它] -> [帐户]查看并删除账号。  \n"
-                    "3. **请删除所有用户**，包括手机分身等，可前往QtAdb的[软件包管理器] -> [用户]中查看现有用户。  \n",
+        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/taichi.png);", "Activate TaiChi",
+                    "**Purpose of Yin Yang Portal**  \n"
+                    "1. Can greatly optimize the process of creating and upgrading apps in TaiChi; no manual confirmation is required, the whole process can be done in one go.  \n"
+                    "2. Additionally provides freezing function similar to IceBox; can freeze and hide apps.  \n\n"
+                    "**Notes**  \n"
+                    "1. First ensure that you have installed TaiChi.  \n"
+                    "2. **Please log out of all accounts**, such as Xiaomi account, Huawei account, Google account, etc. You can log in again after activation. You can go to QtAdb's [Others] -> [Accounts] to view and delete accounts.  \n"
+                    "3. **Please delete all users**, including Second Space, etc. You can go to QtAdb's [Package Manager] -> [Users] to view existing users.  \n",
                     "adb shell dpm set-device-owner me.weishu.exp/.DeviceAdmin");
         return page;
         break;
@@ -196,11 +196,11 @@ animationWidget* sonPageManager::createSonPageFor_activator(QWidget *parent, int
     {
         sp_activator *page = new sp_activator(parent);
         page->setDev(dev);
-        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/island.png);", "激活 炼妖壶Island - 上帝模式",
-                    "激活 Island 『上帝模式』：（可冻结任何应用，而不仅限于 Island 空间内的应用）  \n"
-                    "1. **请退出所有帐号**，如小米帐号、华为帐号、Google 帐号等，激活后可以再重新登录。可前往QtAdb的[其它] -> [帐户]查看并删除账号。  \n"
-                    "2. **请删除所有用户**，包括手机分身等，可前往QtAdb的[软件包管理器] -> [用户]中查看现有用户。  \n"
-                    "3. 如果你已经创建了 Island 空间（Work profile），也必须先在 Island - Settings - Setup 中移除。在激活『上帝模式』后，你可以再重新创建 Island 空间。  \n",
+        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/island.png);", "Activate Island - God Mode",
+                    "Activate Island 'God Mode': (Can freeze any app, not limited to apps within Island space)  \n"
+                    "1. **Please log out of all accounts**, such as Xiaomi account, Huawei account, Google account, etc. You can log in again after activation. You can go to QtAdb's [Others] -> [Accounts] to view and delete accounts.  \n"
+                    "2. **Please delete all users**, including Second Space, etc. You can go to QtAdb's [Package Manager] -> [Users] to view existing users.  \n"
+                    "3. If you have already created Island space (Work profile), you must first remove it in Island - Settings - Setup. After activating 'God Mode', you can recreate Island space.  \n",
                     "adb -d shell dpm set-device-owner com.oasisfeng.island/.IslandDeviceAdminReceiver");
         return page;
         break;
@@ -209,9 +209,9 @@ animationWidget* sonPageManager::createSonPageFor_activator(QWidget *parent, int
     {
         sp_activator *page = new sp_activator(parent);
         page->setDev(dev);
-        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/scene5.png);", "激活 Scene5",
-                    "激活 Scene5 的 ADB 模式  \n"
-                    "可以使用大部分查看功能和部分修改功能  \n",
+        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/scene5.png);", "Activate Scene5",
+                    "Activate ADB mode for Scene5  \n"
+                    "Can use most viewing functions and some modification functions  \n",
                     "adb shell sh /sdcard/Android/data/com.omarea.vtools/up.sh");
         return page;
         break;
@@ -221,11 +221,11 @@ animationWidget* sonPageManager::createSonPageFor_activator(QWidget *parent, int
     {
         sp_activator *page = new sp_activator(parent);
         page->setDev(dev);
-        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/watchfps.png);", "激活 看帧数+",
-                    "激活 看帧数+ 的 ADB 模式  \n"
-                    "在屏幕上直观的显示当前帧数。  \n"
-                    "方便、简单、美观。  \n"
-                    "不用复杂的操作，没有任何风险  \n",
+        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/watchfps.png);", "Activate WatchFPS",
+                    "Activate ADB mode for WatchFPS  \n"
+                    "Visually display the current frame rate on the screen.  \n"
+                    "Convenient, simple, beautiful.  \n"
+                    "No complex operations, no risks  \n",
                     "adb shell sh /sdcard/Download/watchfps/watchfps.sh");
         return page;
         break;
@@ -235,13 +235,13 @@ animationWidget* sonPageManager::createSonPageFor_activator(QWidget *parent, int
     {
         sp_activator *page = new sp_activator(parent);
         page->setDev(dev);
-        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/permissiondog.png);", "激活 权限狗",
-                    "激活 权限狗 的 ADB 模式  \n"
-                    "**什么是 AppOps?**  \n"
-                    "AppOps 是 Android 系统内存在的一个权限管理功能.与大家熟知的 运行时权限 不同,它至今没有开放管理入口,因此这项功能鲜为人知.  \n"
-                    "正因为包括许多开发者的人们不了解 AppOps,应用通常不会检测 AppOps 设置,我们得以借助它在不会被应用发现的条件下拒绝应用申请的权限.(例如某应用不授权定位权限就无法使用,我们可以设置此应用的 AppOps 定位权限为忽略.这样我们就可以在拒绝定位权限后正常使用此应用了.)  \n"
-                    "**权限狗又是什么?**  \n"
-                    "我们知道,Android 尚未开放 AppOps 管理功能.而权限狗就是一个能够管理 AppOps 设置的第三方工具.  \n",
+        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/permissiondog.png);", "Activate PermissionDog",
+                    "Activate ADB mode for PermissionDog  \n"
+                    "**What is AppOps?**  \n"
+                    "AppOps is a permission management function existing within the Android system. Unlike the well-known Runtime Permissions, it has not opened a management entry so far, so this function is little known.  \n"
+                    "Precisely because people including many developers do not understand AppOps, apps usually do not detect AppOps settings, so we can use it to refuse permissions applied by apps without being discovered by apps. (For example, an app cannot be used without granting location permission, we can set the AppOps location permission of this app to ignore. In this way, we can use this app normally after refusing location permission.)  \n"
+                    "**What is PermissionDog?**  \n"
+                    "We know that Android has not yet opened the AppOps management function. PermissionDog is a third-party tool that can manage AppOps settings.  \n",
                     "adb shell sh /storage/emulated/0/Android/data/com.web1n.permissiondog/files/starter.sh");
         return page;
         break;
@@ -251,11 +251,11 @@ animationWidget* sonPageManager::createSonPageFor_activator(QWidget *parent, int
     {
         sp_activator *page = new sp_activator(parent);
         page->setDev(dev);
-        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/hail.png);", "激活 雹",
-                    "激活 雹 的 「设备所有者 - 隐藏」 模式  \n"
-                    "此模式通过将雹设置为设备所有者 (Device Owner)，调用```DevicePolicyManager.setApplicationHidden```方法隐藏应用。  \n"
-                    "**请退出所有帐号**，如小米帐号、华为帐号、Google 帐号等，激活后可以再重新登录。可前往QtAdb的[其它] -> [帐户]查看并删除账号。  \n"
-                    "**请删除所有用户**，包括手机分身等，可前往QtAdb的[软件包管理器] -> [用户]中查看现有用户。  \n",
+        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/hail.png);", "Activate Hail",
+                    "Activate 'Device Owner - Hide' mode for Hail  \n"
+                    "This mode hides apps by setting Hail as Device Owner and calling ```DevicePolicyManager.setApplicationHidden``` method.  \n"
+                    "**Please log out of all accounts**, such as Xiaomi account, Huawei account, Google account, etc. You can log in again after activation. You can go to QtAdb's [Others] -> [Accounts] to view and delete accounts.  \n"
+                    "**Please delete all users**, including Second Space, etc. You can go to QtAdb's [Package Manager] -> [Users] to view existing users.  \n",
                     "adb shell dpm set-device-owner com.aistra.hail/.receiver.DeviceAdminReceiver");
         return page;
         break;
@@ -265,10 +265,10 @@ animationWidget* sonPageManager::createSonPageFor_activator(QWidget *parent, int
     {
         sp_activator *page = new sp_activator(parent);
         page->setDev(dev);
-        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/bg.png);", "为 BatteryGuru 授予 使用情况访问 权限",
-                    "授予 BatteryGuru 使用情况访问权限  \n"
-                    "在某些定制 ROM 上可能不会生效  \n"
-                    "授予应用程序权限，否则 BatteryGuru 的一些功能将无法工作。  \n",
+        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/bg.png);", "Grant Usage Access to BatteryGuru",
+                    "Grant Usage Access to BatteryGuru  \n"
+                    "May not work on some custom ROMs  \n"
+                    "Grant permission to the application, otherwise some functions of BatteryGuru will not work.  \n",
                     "adb shell pm grant com.paget96.batteryguru android.permission.PACKAGE_USAGE_STATS");
         return page;
         break;
@@ -278,11 +278,11 @@ animationWidget* sonPageManager::createSonPageFor_activator(QWidget *parent, int
     {
         sp_activator *page = new sp_activator(parent);
         page->setDev(dev);
-        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/bg.png);", "为 BatteryGuru 授予 修改安全系统设置 权限",
-                    "授予 BatteryGuru 修改安全系统设置权限  \n"
-                    "在某些定制 ROM 上可能不会生效  \n"
-                    "用于更改一些系统设置，例如 Android Doze 参数或系统节电状态  \n"
-                    "也可以使用 Root  \n",
+        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/bg.png);", "Grant Write Secure Settings to BatteryGuru",
+                    "Grant Write Secure Settings permission to BatteryGuru  \n"
+                    "May not work on some custom ROMs  \n"
+                    "Used to change some system settings, such as Android Doze parameters or system power saving state  \n"
+                    "Can also use Root  \n",
                     "adb shell pm grant com.paget96.batteryguru android.permission.WRITE_SECURE_SETTINGS");
         return page;
         break;
@@ -292,11 +292,11 @@ animationWidget* sonPageManager::createSonPageFor_activator(QWidget *parent, int
     {
         sp_activator *page = new sp_activator(parent);
         page->setDev(dev);
-        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/bg.png);", "为 BatteryGuru 授予 DUMP 权限",
-                    "授予 BatteryGuru 读取 DUMP 权限  \n"
-                    "在某些定制 ROM 上可能不会生效  \n"
-                    "允许应用检查系统内部状态的权限，用来检测设置状态（例如空闲和 Doze 模式）。  \n"
-                    "也可以使用 Root  \n",
+        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/bg.png);", "Grant DUMP Permission to BatteryGuru",
+                    "Grant Read DUMP permission to BatteryGuru  \n"
+                    "May not work on some custom ROMs  \n"
+                    "Permission to allow apps to check internal system state, used to detect setting status (e.g. Idle and Doze modes).  \n"
+                    "Can also use Root  \n",
                     "adb shell pm grant com.paget96.batteryguru android.permission.DUMP");
         return page;
         break;
@@ -306,14 +306,14 @@ animationWidget* sonPageManager::createSonPageFor_activator(QWidget *parent, int
     {
         sp_activator *page = new sp_activator(parent);
         page->setDev(dev);
-        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/apkinstaller.png);", "激活 安装狮",
-                    "激活 安装狮 - DPM  \n"
-                    "安装狮的主要功能是安装APK和卸载应用  \n"
-                    "除了原生 Android 外的绝大部分定制系统由于系统的限制，无法将本应用设置为默认安装与卸载应用,而且发起安装时这些系统会直接让系统默认的软件包安装程序来处理，也没有很好的解决办法  \n"
-                    "这种情况推荐用本应用内的 选择文件安装 功能或用一些支持选择打开方式的文件管理器等来发起安装  \n"
-                    "安装前请关闭Google Play的安全扫描，请在开发者选项打开USB安装、关闭监控ADB安装应用等等以防止安装失败。  \n"
-                    "**请退出所有帐号**，如小米帐号、华为帐号、Google 帐号等，激活后可以再重新登录。可前往QtAdb的[其它] -> [帐户]查看并删除账号。  \n"
-                    "**请删除所有用户**，包括手机分身等，可前往QtAdb的[软件包管理器] -> [用户]中查看现有用户。  \n",
+        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/apkinstaller.png);", "Activate ApkInstaller",
+                    "Activate ApkInstaller - DPM  \n"
+                    "The main function of ApkInstaller is to install APKs and uninstall apps  \n"
+                    "Most custom systems other than native Android cannot set this app as the default installation and uninstallation app due to system restrictions. Moreover, when installation is initiated, these systems will directly let the system default package installer handle it, and there is no good solution.  \n"
+                    "In this case, it is recommended to use the 'Install Selected File' function within this app or use some file managers that support choosing the opening method to initiate installation.  \n"
+                    "Please turn off Google Play's security scan before installation, please turn on USB installation in developer options, turn off monitoring ADB installation apps, etc. to prevent installation failure.  \n"
+                    "**Please log out of all accounts**, such as Xiaomi account, Huawei account, Google account, etc. You can log in again after activation. You can go to QtAdb's [Others] -> [Accounts] to view and delete accounts.  \n"
+                    "**Please delete all users**, including Second Space, etc. You can go to QtAdb's [Package Manager] -> [Users] to view existing users.  \n",
                     "adb shell dpm set-device-owner com.modosa.apkinstaller/.receiver.AdminReceiver");
         return page;
         break;
@@ -323,12 +323,12 @@ animationWidget* sonPageManager::createSonPageFor_activator(QWidget *parent, int
     {
         sp_activator *page = new sp_activator(parent);
         page->setDev(dev);
-        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/default.gif);", "激活 Dhizuku",
-                    "激活 Dhizuku  \n"
-                    "Dhizuku 可被用于共享设备所有者权限(DeviceOwner)。  \n"
-                    "同一个系统只能存在一个应用被设置为设备所有者，授予后该应用不能卸载。  \n"
-                    "**请退出所有帐号**，如小米帐号、华为帐号、Google 帐号等，激活后可以再重新登录。可前往QtAdb的[其它] -> [帐户]查看并删除账号。  \n"
-                    "**请删除所有用户**，包括手机分身等，可前往QtAdb的[软件包管理器] -> [用户]中查看现有用户。  \n",
+        page->setUp("border:0px;image:url(:/activatorApps/image/activatorApps/default.gif);", "Activate Dhizuku",
+                    "Activate Dhizuku  \n"
+                    "Dhizuku can be used to share Device Owner permission.  \n"
+                    "Only one app can be set as Device Owner in the same system, and after granting, the app cannot be uninstalled.  \n"
+                    "**Please log out of all accounts**, such as Xiaomi account, Huawei account, Google account, etc. You can log in again after activation. You can go to QtAdb's [Others] -> [Accounts] to view and delete accounts.  \n"
+                    "**Please delete all users**, including Second Space, etc. You can go to QtAdb's [Package Manager] -> [Users] to view existing users.  \n",
                     "adb shell dpm set-device-owner com.rosan.dhizuku/.server.DhizukuDAReceiver");
         return page;
         break;

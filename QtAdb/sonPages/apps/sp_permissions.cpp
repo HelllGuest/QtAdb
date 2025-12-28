@@ -74,12 +74,12 @@ void sp_permissions::on_back_to_basePage_2_clicked()
     btn_u = new QRadioButton();
     closeBtn = new QPushButton();
 
-    btn_g->setText("【高级】按组进行整理");
-    btn_f->setText("【高级】输出所有信息");
-    btn_s->setText("简短摘要（推荐）");
-    btn_d->setText("仅列出危险权限");
-    btn_u->setText("仅列出用户将看到的权限");
-    closeBtn->setText("确定");
+    btn_g->setText("[Advanced] Organize by Group");
+    btn_f->setText("[Advanced] Output All Info");
+    btn_s->setText("Short Summary (Recommended)");
+    btn_d->setText("Dangerous Permissions Only");
+    btn_u->setText("User-visible Permissions Only");
+    closeBtn->setText("OK");
 
     btn_g->autoExclusive();
     btn_f->autoExclusive();
@@ -113,7 +113,7 @@ void sp_permissions::on_back_to_basePage_2_clicked()
     connect(closeBtn, SIGNAL(clicked()), settings,SLOT(close()));
     connect(closeBtn, SIGNAL(clicked()), this,SLOT(on_refreshBtn_clicked()));
 
-    settings->setWindowTitle("选项");
+    settings->setWindowTitle("Options");
     settings->move(ui->back_to_basePage_2->geometry().x(),ui->back_to_basePage_2->geometry().y());
     settings->exec();
 
@@ -306,7 +306,7 @@ void sp_permissions::refresh_tableView(QString s)
 
                     if(tempList.count() >= 2)
                     {
-                        //qDebug() << "来做死";
+                        //qDebug() << "Let's do it";
                         model->setItem(i-1,j,new QStandardItem(tempList[1]));
                     }
                 }
@@ -347,7 +347,7 @@ void sp_permissions::refresh_tableView(QString s)
 void sp_permissions::on_open_another_window_clicked()
 {
     QWidget *wgt = new QWidget();
-    wgt->setWindowTitle("查看");
+    wgt->setWindowTitle("View");
     wgt->setStyleSheet("background-color:white;border:0px solid white;");
     QVBoxLayout *layout = new QVBoxLayout();
     QTableView *view = new QTableView();

@@ -15,7 +15,7 @@ noticeWidget::noticeWidget(QWidget *parent) :
     setWindowFlag(Qt::FramelessWindowHint);
     setAttribute(Qt::WA_TranslucentBackground);
 
-    //设置窗体为圆角
+    // Set window to rounded corners
 
     QBitmap bmp(this->size());
 

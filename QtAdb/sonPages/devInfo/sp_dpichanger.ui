@@ -94,7 +94,7 @@ border:0px solid #BDBDBD;</string>
 background-color: rgba(255, 255, 255, 0);</string>
             </property>
             <property name="text">
-             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:18pt; font-weight:700;&quot;&gt;更改DPI&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:18pt; font-weight:700;&quot;&gt;Change DPI&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
             </property>
            </widget>
           </item>
@@ -129,7 +129,7 @@ background-color: rgba(255, 255, 255, 0);</string>
              <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
             </property>
             <property name="text">
-             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DPI信息&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DPI Info&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignCenter</set>
@@ -160,7 +160,7 @@ background-color: rgba(255, 255, 255, 0);</string>
              <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
             </property>
             <property name="text">
-             <string>未知</string>
+             <string>Unknown</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignCenter</set>
@@ -198,7 +198,7 @@ background-color: rgba(255, 255, 255, 0);</string>
              <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
             </property>
             <property name="text">
-             <string>修改为</string>
+             <string>Change To</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignCenter</set>

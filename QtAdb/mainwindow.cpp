@@ -20,9 +20,9 @@ MainWindow::MainWindow(QWidget *parent)
 
     /*devList 中的当前设备索引*/
     current_device = 0;
-    ui->dynamic_island->setText("请先选择设备");
+    ui->dynamic_island->setText("Please select a device");
     ui->dynamic_island->setStyleSheet("background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;");
-    //ui->comboBox->setPlaceholderText("点击此处选择设备");
+    //ui->comboBox->setPlaceholderText("Click here to select a device");
 
     /*连接信号与槽*/
     connect(this->ui->comboBox,SIGNAL(currentIndexChanged(int)),this,SLOT(setCurrentDevice(int)));  //更改当前设备
@@ -102,8 +102,8 @@ void MainWindow::initEnvironmentPATH()              //方法：设置环境变�
         //qDebug() << "-------------------" << appDirPath.contains(QRegularExpression("[\\x4e00-\\x9fa5]+"));
         //qDebug() << "\\x4e00" ;
         //qDebug() << "\\x9fa5" ;
-        QMessageBox::warning(NULL, "路径问题","请将程序置于纯英文路径下，否则将无法正确设置ADB环境\n"
-                                             "您当前的路径为：\n"
+        QMessageBox::warning(NULL, "Path Issue", "Please place the program in a path with only English characters, otherwise ADB environment cannot be set correctly\n"
+                                             "Your current path is:\n"
                                              + appDirPath);
     }
 
@@ -240,7 +240,7 @@ void MainWindow::refreshDevList()                   //方法：刷新设备列�
         QString devItem = devList[i].state + " " + explainer->get_words_after(devList[i].model, ":") + " " + devList[i].addr;
         l.append(devItem);
         //qDebug() << "l[" << i << "] = " << l[i];
-        if(devList[i].state == "[未响应]")
+        if(devList[i].state == "[Offline]")
         {
             off.append(i);
             /*
@@ -295,7 +295,7 @@ void MainWindow::refreshDevList()                   //方法：刷新设备列�
     if(devList.isEmpty())
     {
         current_device = -1;         //重设当前设备
-        ui->dynamic_island->setText("请先选择设备");
+        ui->dynamic_island->setText("Please select a device");
         ui->dynamic_island->setStyleSheet("background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;");
     }
     else
@@ -303,7 +303,7 @@ void MainWindow::refreshDevList()                   //方法：刷新设备列�
         current_device = 0;
         ui->dynamic_island->setText(devList[current_device].addr);
         qDebug()<<"devList[current_device].state="<<devList[current_device].state;
-        if(devList[current_device].state=="[未授权]")
+        if(devList[current_device].state=="[Unauthorized]")
         {
             ui->dynamic_island->setStyleSheet("background-color:rgba(237,90,101,1);border-radius:4px;border:0px;");
             //this->update();
@@ -442,7 +442,7 @@ void MainWindow::setCurrentDevice(int index)        //槽：改变所选设备
         current_device = index;
         //initBasePage(0);
         /*
-        if(devList[current_device].state == "[侧载]")
+        if(devList[current_device].state == "[Sideload]")
         {
             initBasePage(5);
         }*/
@@ -530,7 +530,7 @@ void MainWindow::addItemToIndex(indexListItem *itemWidget)  //方法：向indexi
 void MainWindow::addIndexItems()                    //方法：初始化向indexList中添加的item，完成indexList创建。
 {
     indexListItem *devInfo = new indexListItem(this->ui->indexList);
-    devInfo->setText("设备信息");
+    devInfo->setText("Device Info");
     devInfo->setPic("image:url(:/ico/image/ico/smartphone-line.svg);background-color:rgba(255,255,255,0);");
     addItemToIndex(devInfo);
     /*
@@ -539,17 +539,17 @@ void MainWindow::addIndexItems()                    //方法：初始化向index
     ui->indexList->setItemWidget(tmpItem, devInfo);*/
 
     indexListItem *activator = new indexListItem(this->ui->indexList);
-    activator->setText("激活");
+    activator->setText("Activation");
     activator->setPic("image:url(:/ico/image/ico/pulse-line.svg);background-color:rgba(255,255,255,0);");
     addItemToIndex(activator);
 
     indexListItem *apps = new indexListItem(this->ui->indexList);
-    apps->setText("软件包管理器");
+    apps->setText("Package Manager");
     apps->setPic("image:url(:/ico/image/ico/google-play-line.svg);background-color:rgba(255,255,255,0);");
     addItemToIndex(apps);
 
     indexListItem *devControl = new indexListItem(this->ui->indexList);
-    devControl->setText("设备控制");
+    devControl->setText("Device Control");
     devControl->setPic("image:url(:/ico/image/ico/remote-control-2-line.svg);background-color:rgba(255,255,255,0);");
     addItemToIndex(devControl);
 
@@ -560,12 +560,12 @@ void MainWindow::addIndexItems()                    //方法：初始化向index
 
     //:/ico/image/ico/code-s-slash-line.svg //05
     indexListItem *advanced = new indexListItem(this->ui->indexList);
-    advanced->setText("其它");
+    advanced->setText("Others");
     advanced->setPic("image:url(:/ico/image/ico/code-s-slash-line.svg);background-color:rgba(255,255,255,0);");
     addItemToIndex(advanced);
 
     indexListItem *about = new indexListItem(this->ui->indexList);
-    about->setText("关于");
+    about->setText("About");
     about->setPic("image:url(:/ico/image/ico/about/information-line.svg);background-color:rgba(255,255,255,0);");
     addItemToIndex(about);
 
@@ -700,8 +700,8 @@ void MainWindow::on_adbKillerBtn_clicked()          //槽：杀死ADB
     QMessageBox * msgBox = new QMessageBox;
     msgBox->setWindowIcon(QIcon(":/ico/image/ico/close-circle-line.svg"));
     msgBox->setStyleSheet("background-color:rgba(255,255,255,1);border:0px; border-radius:0px;");
-    msgBox->setWindowTitle("杀死ADB");
-    msgBox->setText("· 已尝试杀死ADB进程\n· 请勿连续执行！！！");
+    msgBox->setWindowTitle("Kill ADB");
+    msgBox->setText("· Attempted to kill ADB process\n· Do not execute continuously!!!");
     msgBox->addButton(" ✓ ", QMessageBox::AcceptRole);
     msgBox->show();
 
@@ -712,25 +712,25 @@ void MainWindow::on_WIFIBtn_clicked()               //槽：弹出无线调试�
 {
     getInfo = new QWidget();
     getInfo->setMaximumSize(500,300);
-    getInfo->setWindowTitle("无线调试");
+    getInfo->setWindowTitle("Wireless Debugging");
     getInfo->setStyleSheet("background-color:rgba(255,255,255,1);");
     getInfo->setWindowIcon(QIcon(":/ico/image/ico/link.svg"));
     getInfo->setWindowIconText("test");
 
     QLabel * title = new QLabel(getInfo);
-    title->setText("通过WI-FI连接设备");
+    title->setText("Connect Device via WI-FI");
 
     QWidget *outWgt = new QWidget(getInfo);
     outWgt->setStyleSheet("border-radius: 4px;border:1px solid #BDBDBD;");
     QVBoxLayout * outLayout = new QVBoxLayout();
     QLabel * step1 = new QLabel(getInfo);
-    step1->setText("第一步：打开 [开发者选项 -> 无线调试]");
+    step1->setText("Step 1: Open [Developer Options -> Wireless Debugging]");
     step1->setStyleSheet("border-radius: 4px;border-bottom:1px solid #BDBDBD;");
     QLabel * lb_outIp = new QLabel(getInfo);
-    lb_outIp->setText("无线调试IP地址：");
+    lb_outIp->setText("Wireless Debugging IP:");
     lb_outIp->setStyleSheet("border-radius: 4px;border:0px solid #BDBDBD;");
     QLabel * lb_outPort = new QLabel(getInfo);
-    lb_outPort->setText("无线调试端口：");
+    lb_outPort->setText("Wireless Debugging Port:");
     lb_outPort->setStyleSheet("border-radius: 4px;border:0px solid #BDBDBD;");
 
     le_outIp = new QLineEdit(getInfo);
@@ -743,16 +743,16 @@ void MainWindow::on_WIFIBtn_clicked()               //槽：弹出无线调试�
     inWgt->setStyleSheet("border-radius: 4px;border:1px solid #BDBDBD;");
     QVBoxLayout * inLayout = new QVBoxLayout();
     QLabel * step2 = new QLabel(getInfo);
-    step2->setText("第二步：点击 [使用配对码配对设备]");
+    step2->setText("Step 2: Click [Pair device with pairing code]");
     step2->setStyleSheet("border-radius: 4px;border-bottom:1px solid #BDBDBD;");
     QLabel * lb_ipAddr = new QLabel(getInfo);
-    lb_ipAddr->setText("配对IP地址：");
+    lb_ipAddr->setText("Pairing IP:");
     lb_ipAddr->setStyleSheet("border-radius: 4px;border:0px solid #BDBDBD;border-bottom:2px");
     QLabel * lb_port = new QLabel(getInfo);
-    lb_port->setText("配对端口：");
+    lb_port->setText("Pairing Port:");
     lb_port->setStyleSheet("border-radius: 4px;border:0px solid #BDBDBD;");
     QLabel * lb_code = new QLabel(getInfo);
-    lb_code->setText("配对码：");
+    lb_code->setText("Pairing Code:");
     lb_code->setStyleSheet("border-radius: 4px;border:0px solid #BDBDBD;");
 
     le_ipAddr = new QLineEdit(getInfo);
@@ -780,7 +780,7 @@ void MainWindow::on_WIFIBtn_clicked()               //槽：弹出无线调试�
     lo_code->addWidget(le_code);
 
     QPushButton * getInfoBtn = new QPushButton(getInfo);
-    getInfoBtn->setText("连接");
+    getInfoBtn->setText("Connect");
     getInfoBtn->setStyleSheet("QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}QPushButton:hover{background-color:rgba(255,255,255,0.7);}QPushButton:pressed{background-color:rgba(255,255,255,0.6);}");
     QVBoxLayout * mainLayout = new QVBoxLayout(getInfo);
 
@@ -844,7 +844,7 @@ void MainWindow::on_WSABtn_clicked()                //槽：连接WSA
     msgBox->setWindowIcon(QIcon(":/ico/image/ico/link.svg"));
     msgBox->setStyleSheet("background-color:rgba(255,255,255,1);border:0px; border-radius:0px;");
     msgBox->setWindowTitle("WSA");
-    msgBox->setText("· 已尝试连接，请刷新设备列表并选择WSA\n· 请谨慎对WSA使用某些功能");
+    msgBox->setText("· Connection attempted, please refresh device list and select WSA\n· Please use some functions with caution on WSA");
     msgBox->addButton(" ✓ ", QMessageBox::AcceptRole);
     msgBox->show();
 }
@@ -902,9 +902,9 @@ void MainWindow::DeviceChanged()
     }
     else
     {
-        QMessageBox::StandardButton result=QMessageBox::warning(NULL, "检测到USB热插拔","您可能插入或拔出了一台ADB设备\n"
-                                                                                   "将对设备列表进行刷新\n"
-                                                                                   "（⚠️这会中断当前正在执行的任务）");
+        QMessageBox::StandardButton result=QMessageBox::warning(NULL, "USB Hot Plug Detected", "You may have plugged or unplugged an ADB device\n"
+                                                                                   "Device list will be refreshed\n"
+                                                                                   "(⚠️This will interrupt the current task)");
 
         //msgBox->setStyleSheet("background-color:rgba(255,255,255,1);border:0px; border-radius:0px;");
         //QMessageBox::StandardButton result=QMessageBox::warning(this, "Title","text");
@@ -966,30 +966,30 @@ void MainWindow::on_pluginBtn_clicked()
 {
     magiskSaver = new QWidget();
     magiskSaver->setMaximumSize(500,300);
-    magiskSaver->setWindowTitle("Magisk救砖");
+    magiskSaver->setWindowTitle("Magisk Unbrick");
     magiskSaver->setStyleSheet("background-color:rgba(255,255,255,1);");
     magiskSaver->setWindowIcon(QIcon(":/ico/image/ico/magisk.png"));
     //magiskSaver->setWindowIconText("test");
 
     QLabel * title = new QLabel(magiskSaver);
-    title->setText("在开机前禁用所有 Magisk 模块");
+    title->setText("Disable all Magisk modules before boot");
 
     QWidget *saveWgt = new QWidget(magiskSaver);
     saveWgt->setStyleSheet("border-radius: 4px;border:1px solid #BDBDBD;");
     QVBoxLayout * saveLayout = new QVBoxLayout();
     QLabel * profile = new QLabel(magiskSaver);
-    profile->setText("请按照以下步骤操作");
+    profile->setText("Please follow these steps");
     profile->setStyleSheet("border-radius: 4px;border-bottom:1px solid #BDBDBD;");
     QLabel * step1 = new QLabel(magiskSaver);
-    step1->setText("1. 断开所有设备的连接，将不断重启的手机关机，或等待它的下一次重启。");
+    step1->setText("1. Disconnect all devices. Turn off the boot-looping phone or wait for its next reboot.");
     step1->setStyleSheet("border-radius: 4px;border:0px solid #BDBDBD;");
     step1->setWordWrap(true);
     QLabel * step2 = new QLabel(magiskSaver);
-    step2->setText("2. 点按救砖按钮。（接下来您无需再对电脑进行操作）");
+    step2->setText("2. Click the Unbrick button. (You don't need to operate the computer anymore)");
     step2->setStyleSheet("border-radius: 4px;border:0px solid #BDBDBD;");
     step2->setWordWrap(true);
     QLabel * step3 = new QLabel(magiskSaver);
-    step3->setText("3. 将手机开机，尽量在开机进入第一屏时连接数据线。");
+    step3->setText("3. Turn on the phone and try to connect the data cable when it enters the first screen.");
     step3->setStyleSheet("border-radius: 4px;border:0px solid #BDBDBD;");
     step3->setWordWrap(true);
 

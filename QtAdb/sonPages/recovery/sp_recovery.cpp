@@ -57,7 +57,7 @@ sp_recovery::sp_recovery(QWidget *parent) :
     ui->tips->setGraphicsEffect(shadowEffect_tips);
 
     ui->progressBar->setVisible(false);
-    ui->output->setText("暂时仅支持 .zip 格式\n进度将显示在设备端");
+    ui->output->setText("Currently only supports .zip format\nProgress will be shown on the device");
 }
 
 sp_recovery::~sp_recovery()
@@ -74,15 +74,15 @@ void sp_recovery::setDev(device device)
 {
     dev = device;
 
-    if(dev.state != "[侧载]")
+    if(dev.state != "[Sideload]")
     {
         ui->runBtn->setDisabled(true);
         shadowEffect_tips->setColor(Qt::green);
-        ui->tips->setText("请先打开设备的「Sideload」模式");
+        ui->tips->setText("Please enable 'Sideload' mode on device first");
     }
     else
     {
-        ui->tips->setText("「Sideload」为实验功能，请谨慎使用");
+        ui->tips->setText("'Sideload' is an experimental feature, please use with caution");
     }
 }
 
@@ -90,7 +90,7 @@ void sp_recovery::on_runBtn_clicked()
 {
     //qDebug() << "enter runBtn slot";
     ui->progressBar->setVisible(true);
-    ui->output->setText("正在刷入，请在设备端查看进度，切勿插拔设备");
+    ui->output->setText("Flashing, please check progress on device, DO NOT unplug device");
 
     QString command;
 
@@ -119,7 +119,7 @@ void sp_recovery::on_selectBtn_clicked()
 {
     //qDebug() << "enter pushbutton slot";
     zipPath.clear();
-    zipPath = QFileDialog::getOpenFileName(this, QStringLiteral("选择zip包"), "F:",QStringLiteral("压缩包(*.zip)"));
+    zipPath = QFileDialog::getOpenFileName(this, QStringLiteral("Select Zip File"), "F:",QStringLiteral("Zip File(*.zip)"));
 
     ui->filePaths->setText(zipPath);
 
@@ -132,7 +132,7 @@ void sp_recovery::on_showOutputBtn_clicked(bool checked)
     if(checked)
     {
         page = new standardOutputPage(NULL,process);
-        page->setWindowTitle("命令行输出");
+        page->setWindowTitle("Command Line Output");
         qDebug() << "1";
         connect(process,SIGNAL(outputGet(QString)),page,SLOT(update(QString)));
         /*
@@ -153,9 +153,9 @@ void sp_recovery::updateProgress(QString s)
     ui->progressBar->hide();
     ui->filePaths->clear();
 
-    qDebug() << "侧载已结束，请在设备上查看结果" << s;
-    ui->output->setText("侧载已结束，请在设备上查看结果");
-    ui->tips->setText("设备将退出侧载模式，请刷新设备列表以返回");
+    qDebug() << "Sideload finished, please check result on device" << s;
+    ui->output->setText("Sideload finished, please check result on device");
+    ui->tips->setText("Device will exit sideload mode, please refresh device list to return");
     ui->back_to_basePage->hide();
     this->setEnabled(true);
 }

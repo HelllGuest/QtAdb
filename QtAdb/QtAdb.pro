@@ -138,10 +138,10 @@ FORMS += \
     sonPages/standardoutputpage.ui \
     welcomepage.ui
 
-TRANSLATIONS += \
-    QtAdb_zh_CN.ts
-CONFIG += lrelease
-CONFIG += embed_translations
+# TRANSLATIONS += \
+#    QtAdb_zh_CN.ts
+# CONFIG += lrelease
+# CONFIG += embed_translations
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

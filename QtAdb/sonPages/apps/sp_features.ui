@@ -108,7 +108,7 @@ image: url(:/ico/image/ico/tools-line.svg);</string>
 border:0px solid #BDBDBD;</string>
             </property>
             <property name="text">
-             <string>系统功能</string>
+             <string>System Features</string>
             </property>
            </widget>
           </item>

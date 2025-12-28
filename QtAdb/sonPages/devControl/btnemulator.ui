@@ -68,8 +68,8 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </font>
             </property>
             <property name="text">
-             <string>系统
-导航</string>
+             <string>System
+Navigation</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignCenter</set>
@@ -91,7 +91,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>返回</string>
+             <string>Back</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -123,7 +123,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>主页</string>
+             <string>Home</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -155,7 +155,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>菜单</string>
+             <string>Menu</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -187,7 +187,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>切换应用</string>
+             <string>Switch Apps</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -241,8 +241,8 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </font>
             </property>
             <property name="text">
-             <string>实体
-按键</string>
+             <string>Physical
+Keys</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignCenter</set>
@@ -264,7 +264,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>电源键</string>
+             <string>Power Button</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -296,7 +296,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>音量+</string>
+             <string>Volume +</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -328,7 +328,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>音量-</string>
+             <string>Volume -</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -360,7 +360,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>静音</string>
+             <string>Mute</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -392,7 +392,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>拍摄（在相机内）</string>
+             <string>Shoot (in Camera)</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -424,7 +424,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>唤醒助理应用</string>
+             <string>Wake Assistant App</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -478,8 +478,8 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </font>
             </property>
             <property name="text">
-             <string>媒体
-控制</string>
+             <string>Media
+Control</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignCenter</set>
@@ -501,7 +501,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>播放/暂停</string>
+             <string>Play/Pause</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -533,7 +533,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>停止播放</string>
+             <string>Stop Playback</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -565,7 +565,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>上一曲</string>
+             <string>Previous Track</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -597,7 +597,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>继续</string>
+             <string>Resume</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -629,7 +629,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>暂停</string>
+             <string>Pause</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -661,7 +661,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>下一曲</string>
+             <string>Next Track</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -715,8 +715,8 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </font>
             </property>
             <property name="text">
-             <string>其它
-指令</string>
+             <string>Other
+Commands</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignCenter</set>
@@ -738,7 +738,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>减小亮度</string>
+             <string>Decrease Brightness</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -770,7 +770,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>增加亮度</string>
+             <string>Increase Brightness</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -802,7 +802,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>休眠系统</string>
+             <string>Sleep System</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -834,7 +834,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>当没有wakelock时休眠系统</string>
+             <string>Sleep system if no wakelock</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -866,7 +866,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>点亮屏幕</string>
+             <string>Wake Up Screen</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -898,7 +898,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>挂断</string>
+             <string>Hang Up</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -965,8 +965,8 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </font>
             </property>
             <property name="text">
-             <string>系统
-应用</string>
+             <string>System
+Apps</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignCenter</set>
@@ -988,7 +988,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>打开设置</string>
+             <string>Open Settings</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -1020,7 +1020,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>打开联系人</string>
+             <string>Open Contacts</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -1052,7 +1052,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>打开拨号</string>
+             <string>Open Dialer</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -1084,7 +1084,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>打开浏览器</string>
+             <string>Open Browser</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -1116,7 +1116,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>打开音乐</string>
+             <string>Open Music</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -1148,7 +1148,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>打开日历</string>
+             <string>Open Calendar</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -1180,7 +1180,7 @@ QToolTip{border:1px solid #BDBDBD; background-color: #ffffff; color:rgba(117, 11
              </size>
             </property>
             <property name="toolTip">
-             <string>打开计算器</string>
+             <string>Open Calculator</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{background-color:rgba(255,255,255,0.9);border-radius:4px;border:0px;}
@@ -1279,7 +1279,7 @@ QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
              <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
             </property>
             <property name="text">
-             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;鼠标悬浮可查看具体功能&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Hover over to view specific functions&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignCenter</set>

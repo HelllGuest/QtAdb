@@ -33,7 +33,7 @@ background-color: rgba(255, 255, 255, 255);</string>
    <item>
     <widget class="QWidget" name="widget_2" native="true">
      <property name="toolTip">
-      <string>点击选择此设备</string>
+      <string>Click to select this device</string>
      </property>
      <property name="styleSheet">
       <string notr="true">/*background-color: rgb(255, 255, 255);*/
@@ -164,7 +164,7 @@ border:0px solid #BDBDBD;
 border-radius:15px;</string>
               </property>
               <property name="text">
-               <string>型号</string>
+               <string>Model</string>
               </property>
               <property name="alignment">
                <set>Qt::AlignCenter</set>
@@ -199,7 +199,7 @@ border:0px solid #BDBDBD;
 border-radius:15px;</string>
               </property>
               <property name="text">
-               <string>序列号</string>
+               <string>Serial No.</string>
               </property>
               <property name="alignment">
                <set>Qt::AlignCenter</set>
@@ -234,7 +234,7 @@ border:0px solid #BDBDBD;
 border-radius:15px;</string>
               </property>
               <property name="text">
-               <string>设备代号</string>
+               <string>Device Name</string>
               </property>
               <property name="alignment">
                <set>Qt::AlignCenter</set>
@@ -275,7 +275,7 @@ border:0px solid #BDBDBD;
 border-radius:15px;</string>
               </property>
               <property name="text">
-               <string>状态未知</string>
+               <string>Unknown Status</string>
               </property>
               <property name="alignment">
                <set>Qt::AlignCenter</set>

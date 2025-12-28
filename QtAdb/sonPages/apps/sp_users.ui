@@ -105,7 +105,7 @@ image: url(:/ico/image/ico/user-line.svg);</string>
 border:0px solid #BDBDBD;</string>
             </property>
             <property name="text">
-             <string>所有用户</string>
+             <string>All Users</string>
             </property>
            </widget>
           </item>
@@ -178,7 +178,7 @@ QPushButton:hover{background-color:rgba(255,255,255,0.7);}
 QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
           </property>
           <property name="text">
-           <string>删除选中用户</string>
+           <string>Delete Selected User</string>
           </property>
          </widget>
         </item>

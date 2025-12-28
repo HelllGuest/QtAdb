@@ -110,7 +110,7 @@ image: url(:/ico/image/ico/signal-wifi-error-line.svg);</string>
 border:0px solid #BDBDBD;</string>
             </property>
             <property name="text">
-             <string>去除叹号</string>
+             <string>Remove Exclamation Mark</string>
             </property>
            </widget>
           </item>
@@ -142,7 +142,7 @@ border:0px solid #BDBDBD;</string>
              <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
             </property>
             <property name="text">
-             <string>Android版本</string>
+             <string>Android Version</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignCenter</set>
@@ -208,7 +208,7 @@ border:0px solid #BDBDBD;</string>
              <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
             </property>
             <property name="text">
-             <string>当前验证服务器</string>
+             <string>Current Server</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignCenter</set>
@@ -274,7 +274,7 @@ border:0px solid #BDBDBD;</string>
              <string notr="true">background-color:rgba(255,255,255,0.6);border-radius:4px;border:0px;</string>
             </property>
             <property name="text">
-             <string>选择验证服务器</string>
+             <string>Select Server</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignCenter</set>
@@ -337,7 +337,7 @@ QPushButton:hover{background-color:rgba(255,255,255,0.7);}
 QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
             </property>
             <property name="text">
-             <string>修改</string>
+             <string>Modify</string>
             </property>
            </widget>
           </item>
@@ -368,7 +368,7 @@ QPushButton:hover{background-color:rgba(255,255,255,0.7);}
 QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
           </property>
           <property name="text">
-           <string>直接关闭（不建议）</string>
+           <string>Close Directly (Not Recommended)</string>
           </property>
          </widget>
         </item>
@@ -398,7 +398,7 @@ QPushButton:hover{background-color:rgba(255,255,255,0.7);}
 QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
           </property>
           <property name="text">
-           <string>恢复默认</string>
+           <string>Restore Default</string>
           </property>
          </widget>
         </item>
@@ -480,7 +480,7 @@ QPushButton:hover{background-color:rgba(255,255,255,0.6);}
 QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
             </property>
             <property name="text">
-             <string>切换验证服务器后，开启再关闭飞行模式即可去除叹号</string>
+             <string>After switching server, toggle Airplane Mode to remove exclamation mark</string>
             </property>
            </widget>
           </item>

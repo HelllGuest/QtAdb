@@ -22,9 +22,9 @@ sp_scales::sp_scales(QWidget *parent) :
     setShadow(ui->label_window);
     setShadow(ui->label_transition);
 
-    ui->lineEdit_window->setPlaceholderText("修改为");
-    ui->lineEdit_animator->setPlaceholderText("修改为");
-    ui->lineEdit_transition->setPlaceholderText("修改为");
+    ui->lineEdit_window->setPlaceholderText("Change To");
+    ui->lineEdit_animator->setPlaceholderText("Change To");
+    ui->lineEdit_transition->setPlaceholderText("Change To");
 
     ui->lineEdit_transition->setValidator(new QRegularExpressionValidator(QRegularExpression("^(([0-9]+\.[0-9]*[1-9][0-9]*)|([0-9]*[1-9][0-9]*\.[0-9]+)|([0-9]*[1-9][0-9]*))$")));
     ui->lineEdit_animator->setValidator(new QRegularExpressionValidator(QRegularExpression("^(([0-9]+\.[0-9]*[1-9][0-9]*)|([0-9]*[1-9][0-9]*\.[0-9]+)|([0-9]*[1-9][0-9]*))$")));
@@ -57,7 +57,7 @@ void sp_scales::refresh()
 {
     /*
     pageListItemStruct *screen_resolution = initStruct(devInfo);
-    screen_resolution->item->setText_title("屏幕分辨率");
+    screen_resolution->item->setText_title("Screen Resolution");
     screen_resolution->item->setPic(":/ico/image/ico/fullscreen-line.svg");
     screen_resolution->thread->initThread("adb shell wm size", dev, ": ");
     QEventLoop::connect(screen_resolution->thread,SIGNAL(signal_output(QString)),screen_resolution->item,SLOT(slot_setText_profile(QString)));
@@ -82,9 +82,9 @@ void sp_scales::refresh()
     QEventLoop::connect(thread_window,SIGNAL(signal_output(QString)),this,SLOT(setText_window(QString)));
     thread_window->start();
 
-    //ui->current_animator->setText("当前：" + process->run("adb shell settings get global animator_duration_scale",dev).simplified());
-    //ui->current_transition->setText("当前：" + process->run("adb shell settings get global transition_animation_scale",dev).simplified());
-    //ui->current_window->setText("当前：" + process->run("adb shell settings get global window_animation_scale",dev).simplified());
+    //ui->current_animator->setText("Current: " + process->run("adb shell settings get global animator_duration_scale",dev).simplified());
+    //ui->current_transition->setText("Current: " + process->run("adb shell settings get global transition_animation_scale",dev).simplified());
+    //ui->current_window->setText("Current: " + process->run("adb shell settings get global window_animation_scale",dev).simplified());
     ui->lineEdit_transition->clear();
     ui->lineEdit_window->clear();
     ui->lineEdit_animator->clear();
@@ -92,7 +92,7 @@ void sp_scales::refresh()
 
 void sp_scales::on_pushButton_animation_clicked()
 {
-    //QMessageBox::StandardButton result=QMessageBox::warning(NULL, "动画时长缩放","确定修改");
+    //QMessageBox::StandardButton result=QMessageBox::warning(NULL, "Animator Duration Scale","Confirm Modify");
     process->run("adb shell settings put global animator_duration_scale " + ui->lineEdit_animator->text().simplified(), dev);
     refresh();
 }
@@ -111,15 +111,15 @@ void sp_scales::on_pushButton_window_clicked()
 
 void sp_scales::setText_animator(QString s)
 {
-    ui->current_animator->setText("当前：" + s.simplified());
+    ui->current_animator->setText("Current: " + s.simplified());
 }
 
 void sp_scales::setText_transition(QString s)
 {
-    ui->current_transition->setText("当前：" + s.simplified());
+    ui->current_transition->setText("Current: " + s.simplified());
 }
 
 void sp_scales::setText_window(QString s)
 {
-    ui->current_window->setText("当前：" + s.simplified());
+    ui->current_window->setText("Current: " + s.simplified());
 }

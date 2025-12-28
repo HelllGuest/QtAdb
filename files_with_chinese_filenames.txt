@@ -1,0 +1,14 @@
+QtAdb/devitem.ui
+QtAdb/textexplainer.cpp
+QtAdb/mainwindow.cpp
+QtAdb/adbprocess.cpp
+QtAdb/mainwindow.ui
+QtAdb/usb_listener.cpp
+QtAdb/pagemaker.cpp
+QtAdb/sonPages/apps/sp_installer.ui
+QtAdb/sonPages/apps/sp_libraries.ui
+QtAdb/sonPages/sonpagemanager.cpp
+QtAdb/sonPages/recovery/sp_recovery.cpp
+QtAdb/Resources/platform-tools/adb.exe
+QtAdb/mainwindow.h
+QtAdb/devitem.cpp

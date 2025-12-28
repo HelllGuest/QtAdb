@@ -99,7 +99,7 @@ QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
              </font>
             </property>
             <property name="text">
-             <string>关机</string>
+             <string>Power Off</string>
             </property>
            </widget>
           </item>
@@ -159,7 +159,7 @@ QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
              </font>
             </property>
             <property name="text">
-             <string>重启到系统</string>
+             <string>Reboot to System</string>
             </property>
            </widget>
           </item>
@@ -219,7 +219,7 @@ QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
              </font>
             </property>
             <property name="text">
-             <string>重启到 Recovery</string>
+             <string>Reboot to Recovery</string>
             </property>
            </widget>
           </item>
@@ -279,7 +279,7 @@ QPushButton:pressed{background-color:rgba(255,255,255,0.6);}</string>
              </font>
             </property>
             <property name="text">
-             <string>重启到 Fastboot</string>
+             <string>Reboot to Fastboot</string>
             </property>
            </widget>
           </item>
