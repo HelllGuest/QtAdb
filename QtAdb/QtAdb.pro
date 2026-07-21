@@ -1,6 +1,7 @@
 QT       += core gui
 QT += serialport
 QT += core5compat
+QT += quick qml
 CONFIG += resources_big
 # QMAKE_LFLAGS += /MANIFESTUAC:\"level=\'requireAdministrator\' uiAccess=\'false\'\"
 
@@ -26,6 +27,7 @@ SOURCES += \
     noticewidget.cpp \
     pagelistitem.cpp \
     pagemaker.cpp \
+    qmlbridge.cpp \
     sonPages/activator/sp_activator.cpp \
     sonPages/advanced/sp_accounts.cpp \
     sonPages/advanced/sp_captive_portal.cpp \
@@ -71,6 +73,7 @@ HEADERS += \
     noticewidget.h \
     pagelistitem.h \
     pagemaker.h \
+    qmlbridge.h \
     sonPages/activator/sp_activator.h \
     sonPages/advanced/sp_accounts.h \
     sonPages/advanced/sp_captive_portal.h \
@@ -152,6 +155,7 @@ RESOURCES += \
     cfgs.qrc \
     fonts/fonts.qrc \
     ico.qrc \
+    qml.qrc \
     styles.qrc
 
 RC_FILE += logo.rc
