@@ -37,17 +37,16 @@ Keeping the existing C++ backend (business logic, adb process wrapping) and repl
 
 ### Conclusion
 
-**The recommended path depends on the true primary driver of the project:**
+**Final Recommendation: Option 3 (Incremental Modernization with Qt Quick / QML)**
 
-**Recommendation A: If the primary goal is a practical, lower-risk path to cross-platform and a modern UI.**
-*   **Go with Option 3 (Qt Quick/QML).** Throwing away 9K lines of working C++ business logic is a massive undertaking with a high risk of introducing regressions. Modernizing the UI with QML gives the visual overhaul desired, and Qt's built-in tools handle cross-platform constraints effectively. The stderr chunking bug can be addressed by refactoring the specific C++ component rather than rewriting the world.
+While a full rewrite in Rust (Option 1 or Option 2) is appealing, it carries significant timeline risks (estimated 16-23 weeks solo) and the classic "second-system effect" danger of throwing away ~9K lines of working, production-tested business logic.
 
-**Recommendation B: If the primary goal is to escape C++, embrace Rust, and a full rewrite is genuinely desired despite the 16-23 week solo cost.**
-*   **Go with Option 2 (Rust + Tauri).** Since the Package Manager is a massive, complex data table that presents a timeline risk, leveraging a web frontend ecosystem (React/Vue + robust table libraries) de-risks the hardest UI chunk significantly compared to `egui`. It perfectly balances Rust's safe, robust backend capability (which is great for process spawning and adb handling) with the speed of web-based UI development.
+By choosing Option 3, we can achieve the primary goals (cross-platform support and a modernized UI) much faster and safer:
+1.  **De-risking the rewrite:** We retain the complex C++ state machines, permission parsers, and command wrappers. The "blast radius" is confined entirely to the UI layer.
+2.  **Cross-platform for "free":** Qt's cross-platform modules (like `QSerialPort` or `QNetworkInterface`) provide a much easier path to abstracting away the Windows-specific `usb_listener.h` without hand-rolling OS-specific `udev` or `IOKit` implementations.
+3.  **Targeted bug fixes:** The `adb` stderr chunking bug can be fixed directly by refactoring the `QProcess` stream buffering logic in the existing C++ codebase, rather than having to rebuild the entire application around a new language's process handling.
 
-**Recommendation C: If avoiding webviews and having a pure native, single-binary Rust app is the absolute highest priority.**
-*   **Go with Option 1 (Rust + egui).** This is the path outlined in `MIGRATION_ROADMAP.md`. Be prepared for a higher effort level in UI layout for the Package Manager and writing platform-specific USB hotplug traits.
-
-### Next Steps (Once a Recommendation is Chosen)
-*   **If Qt Quick:** Begin scaffolding QML, evaluate Qt's cross-platform device detection vs `usb_listener.h`, and design a stream buffer for C++ adb process handling to fix the stderr chunking bug.
-*   **If Rust (Tauri or egui):** Begin Phase 0 (Workspace setup, deciding adb binary bundling strategy, and crate layout).
+### Next Steps
+1.  **Scaffold QML:** Begin porting the legacy `.ui` Qt Widgets to a modern QML interface.
+2.  **Evaluate USB Hotplug:** Investigate Qt's cross-platform device detection APIs to replace `usb_listener.h`.
+3.  **Fix Process Buffering:** Design a stream buffer for the C++ adb process handling to resolve the stderr chunking bug.
