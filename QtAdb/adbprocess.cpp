@@ -4,6 +4,7 @@ adbProcess::adbProcess()
 {
     explainer = new textExplainer;
     connect(this , SIGNAL(readyReadStandardError()) , this , SLOT(on_readerror()));
+    connect(this , SIGNAL(finished(int,QProcess::ExitStatus)) , this , SLOT(on_finished(int,QProcess::ExitStatus)));
 }
 
 QString adbProcess::run(QString command)                   //Adb 命令解析 - 单条命令
@@ -398,11 +399,21 @@ adbProcess::~adbProcess()
 
 void adbProcess::on_readerror()
 {
-    QString text = this->readAllStandardError().data();
-    explainer->explainError(text);
+    pendingErrorBuffer += QString::fromUtf8(this->readAllStandardError());
+}
 
+void adbProcess::on_finished(int exitCode, QProcess::ExitStatus exitStatus)
+{
+    Q_UNUSED(exitCode);
+    Q_UNUSED(exitStatus);
+
+    if(pendingErrorBuffer.isEmpty())
+        return;
+
+    QString text = pendingErrorBuffer;
+    pendingErrorBuffer.clear();
+
+    explainer->explainError(text);
     emit outputGet(text);
     qDebug() << "error on adb process:" << text << "\n";
-    //if(text.contains(""))
-    //QMessageBox::information(0, "Error", this->readAllStandardError().data());
 }

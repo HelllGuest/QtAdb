@@ -35,11 +35,17 @@ public:
     QWidget *test;
 
 private slots:
-    //void onReadData();
     void on_readerror();
+    void on_finished(int exitCode, QProcess::ExitStatus exitStatus);
 
 signals:
     void outputGet(QString);
+
+private:
+    // adb sometimes flushes one logical error across multiple stderr
+    // chunks; buffer them and classify only once the process finishes
+    // instead of per-chunk, or the classifier only ever sees fragments.
+    QString pendingErrorBuffer;
 };
 
 #endif // ADBPROCESS_H

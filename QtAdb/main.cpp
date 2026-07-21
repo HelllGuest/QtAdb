@@ -1,4 +1,5 @@
 #include "mainwindow.h"
+#include "qmlbridge.h"
 
 #include <QApplication>
 #include <QLocale>
@@ -9,7 +10,8 @@
 #include <QFont>
 #include <QSplashScreen>
 #include <QThread>
-#include <Windows.h>
+#include <QQmlApplicationEngine>
+#include <QQmlContext>
 
 int main(int argc, char *argv[])
 {
@@ -50,6 +52,18 @@ int main(int argc, char *argv[])
         }
     }
     */
+
+    // Dev-only Qt Quick scaffold preview (MIGRATION_ROADMAP.md Phase 0).
+    // Not part of the shipping UI; runs standalone via this env flag only.
+    if (qEnvironmentVariableIsSet("QTADB_QML_PREVIEW")) {
+        QQmlApplicationEngine engine;
+        QmlBridge bridge;
+        engine.rootContext()->setContextProperty("bridge", &bridge);
+        engine.load(QUrl(QStringLiteral("qrc:/qml/qml/Main.qml")));
+        if (engine.rootObjects().isEmpty())
+            return -1;
+        return a.exec();
+    }
 
     QPixmap pix(":/ico/image/ico/logo.svg");
     QSplashScreen splash(pix);
