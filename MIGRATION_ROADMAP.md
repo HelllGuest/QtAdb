@@ -40,9 +40,9 @@ Group by current `sonPages/` structure. Since the backend logic is kept, this ph
 - [ ] CPU/mem live monitor (feed polling data from `monitor.cpp` into a QML gauge or chart).
 
 ### 3b. Device Control (low-medium complexity)
-- [ ] Power control buttons (shutdown/reboot/recovery/fastboot) using QML `Button` components.
-- [ ] Key emulation grid — straightforward `GridLayout` in QML calling C++ wrapper functions.
-- [ ] Custom command runner + "open terminal here" (ensure platform-dispatch helper in C++ works across Linux/macOS/Windows).
+- [x] Power control buttons (shutdown/reboot/recovery/fastboot) using QML `Button` components.
+- [x] Key emulation grid — `GridLayout` in QML calling `QmlBridge::sendKeyEvent`, same keycodes as `btnEmulator`.
+- [ ] Custom command runner + "open terminal here" — lives under Advanced (`sp_customize_cmd`) in the legacy app, not Device Control; deferred to Phase 3e.
 
 ### 3c. Package Manager (medium complexity)
 - [ ] APK install flow (drag-drop into QML area or file picker → C++ backend).

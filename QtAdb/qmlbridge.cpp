@@ -164,3 +164,38 @@ void QmlBridge::loadDeviceInfo()
     connect(cpuThread, &QThread::finished, cpuThread, &QObject::deleteLater);
     cpuThread->start();
 }
+
+void QmlBridge::powerOff()
+{
+    if (!deviceConnected())
+        return;
+    process->run("adb shell reboot -p", devList[m_currentDeviceIndex]);
+}
+
+void QmlBridge::rebootSystem()
+{
+    if (!deviceConnected())
+        return;
+    process->run("adb reboot", devList[m_currentDeviceIndex]);
+}
+
+void QmlBridge::rebootRecovery()
+{
+    if (!deviceConnected())
+        return;
+    process->run("adb reboot recovery", devList[m_currentDeviceIndex]);
+}
+
+void QmlBridge::rebootBootloader()
+{
+    if (!deviceConnected())
+        return;
+    process->run("adb reboot bootloader", devList[m_currentDeviceIndex]);
+}
+
+void QmlBridge::sendKeyEvent(int keyCode)
+{
+    if (!deviceConnected())
+        return;
+    process->run(QString("adb shell input keyevent %1").arg(keyCode), devList[m_currentDeviceIndex]);
+}

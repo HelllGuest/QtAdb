@@ -57,6 +57,14 @@ public:
 
     Q_INVOKABLE void loadDeviceInfo();
 
+    // Device Control page (Phase 3b) - power actions and key-event emulation,
+    // same adb commands as sp_devControl_power / btnEmulator.
+    Q_INVOKABLE void powerOff();
+    Q_INVOKABLE void rebootSystem();
+    Q_INVOKABLE void rebootRecovery();
+    Q_INVOKABLE void rebootBootloader();
+    Q_INVOKABLE void sendKeyEvent(int keyCode);
+
 signals:
     void currentPageIndexChanged();
     void deviceListChanged();

@@ -75,39 +75,25 @@ ApplicationWindow {
         }
 
         Rectangle {
+            id: contentArea
             Layout.fillWidth: true
             Layout.fillHeight: true
             color: "#f5f5f5"
 
-            readonly property bool showDeviceInfo: bridge.currentPageIndex === 0 && bridge.deviceConnected
+            // Pages ported so far get a real Loader source; everything else
+            // falls back to the placeholder below (see MIGRATION_ROADMAP.md Phase 3).
+            readonly property var portedPages: ({ 0: "DeviceInfoPage.qml", 3: "DeviceControlPage.qml" })
+            readonly property bool hasPortedPage: bridge.deviceConnected && (bridge.currentPageIndex in portedPages)
 
-            Column {
+            Loader {
                 anchors.fill: parent
-                anchors.margins: 16
-                spacing: 12
-                visible: parent.showDeviceInfo
-
-                Repeater {
-                    model: [
-                        { label: "Device Model", value: bridge.infoModel },
-                        { label: "Screen Resolution", value: bridge.infoResolution },
-                        { label: "Density | DPI", value: bridge.infoDensity },
-                        { label: "Android Id", value: bridge.infoAndroidId },
-                        { label: "Android Version", value: bridge.infoAndroidVersion },
-                        { label: "Processor | CPU", value: bridge.infoCpu },
-                    ]
-                    delegate: RowLayout {
-                        width: parent ? parent.width : 0
-                        spacing: 12
-                        Label { text: modelData.label + ":"; font.bold: true; Layout.preferredWidth: 160 }
-                        Label { text: modelData.value; wrapMode: Text.WordWrap; Layout.fillWidth: true }
-                    }
-                }
+                active: contentArea.hasPortedPage
+                source: contentArea.hasPortedPage ? contentArea.portedPages[bridge.currentPageIndex] : ""
             }
 
             Label {
                 anchors.centerIn: parent
-                visible: !parent.showDeviceInfo
+                visible: !contentArea.hasPortedPage
                 text: bridge.deviceConnected
                       ? bridge.navItems[bridge.currentPageIndex] + " page — not yet ported (see MIGRATION_ROADMAP.md Phase 3)"
                       : "Please select a device"

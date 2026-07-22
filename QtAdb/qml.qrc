@@ -1,5 +1,7 @@
 <RCC>
     <qresource prefix="/qml">
         <file>qml/Main.qml</file>
+        <file>qml/DeviceInfoPage.qml</file>
+        <file>qml/DeviceControlPage.qml</file>
     </qresource>
 </RCC>
