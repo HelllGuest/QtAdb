@@ -4,7 +4,6 @@
 #include <QTimer>
 #include "../textexplainer.h"
 #include "../adbprocess.h"
-#include <Windows.h>
 
 class adbThread : public QThread
 {

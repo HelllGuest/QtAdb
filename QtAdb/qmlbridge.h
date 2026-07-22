@@ -8,6 +8,7 @@
 #include "adbprocess.h"
 #include "textexplainer.h"
 #include "usb_listener.h"
+#include "threads/adbthread.h"
 
 // Exposes C++ backend state/actions to QML during the Qt Quick migration.
 // Grows incrementally as pages get ported (see MIGRATION_ROADMAP.md Phase 2+).
@@ -21,6 +22,14 @@ class QmlBridge : public QObject
     Q_PROPERTY(int currentDeviceIndex READ currentDeviceIndex WRITE setCurrentDeviceIndex NOTIFY currentDeviceIndexChanged)
     Q_PROPERTY(QString currentDeviceSummary READ currentDeviceSummary NOTIFY currentDeviceIndexChanged)
     Q_PROPERTY(bool deviceConnected READ deviceConnected NOTIFY currentDeviceIndexChanged)
+
+    // Device Info page (Phase 3a) - populated asynchronously via adbThread, see loadDeviceInfo().
+    Q_PROPERTY(QString infoModel READ infoModel NOTIFY deviceInfoChanged)
+    Q_PROPERTY(QString infoResolution READ infoResolution NOTIFY deviceInfoChanged)
+    Q_PROPERTY(QString infoDensity READ infoDensity NOTIFY deviceInfoChanged)
+    Q_PROPERTY(QString infoAndroidId READ infoAndroidId NOTIFY deviceInfoChanged)
+    Q_PROPERTY(QString infoAndroidVersion READ infoAndroidVersion NOTIFY deviceInfoChanged)
+    Q_PROPERTY(QString infoCpu READ infoCpu NOTIFY deviceInfoChanged)
 
 public:
     explicit QmlBridge(QObject *parent = nullptr);
@@ -39,10 +48,20 @@ public:
 
     Q_INVOKABLE void refreshDevices();
 
+    QString infoModel() const;
+    QString infoResolution() const;
+    QString infoDensity() const;
+    QString infoAndroidId() const;
+    QString infoAndroidVersion() const;
+    QString infoCpu() const;
+
+    Q_INVOKABLE void loadDeviceInfo();
+
 signals:
     void currentPageIndexChanged();
     void deviceListChanged();
     void currentDeviceIndexChanged();
+    void deviceInfoChanged();
 
 private:
     adbProcess *process;
@@ -52,6 +71,13 @@ private:
     QList<device> devList;
     int m_currentPageIndex = 0;
     int m_currentDeviceIndex = -1;
+
+    QString m_infoModel = "Loading...";
+    QString m_infoResolution = "Loading...";
+    QString m_infoDensity = "Loading...";
+    QString m_infoAndroidId = "Loading...";
+    QString m_infoAndroidVersion = "Loading...";
+    QString m_infoCpu = "Loading...";
 };
 
 #endif // QMLBRIDGE_H

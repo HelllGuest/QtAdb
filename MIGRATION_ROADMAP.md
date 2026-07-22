@@ -35,7 +35,7 @@ Maps from: `mainwindow.cpp/h`, `pagemanager`/`pagemaker.cpp/h`, `pagelistitem`, 
 Group by current `sonPages/` structure. Since the backend logic is kept, this phase is strictly about building QML views and wiring them to C++ invokables/properties.
 
 ### 3a. Device Info (low complexity)
-- [ ] Model/resolution/DPI/Android-ID/version/CPU info display in QML.
+- [x] Model/resolution/DPI/Android-ID/version/CPU info display in QML (async via `adbThread`, same commands as `pageMaker::createPage_devInfo`).
 - [ ] DPI + resolution change forms.
 - [ ] CPU/mem live monitor (feed polling data from `monitor.cpp` into a QML gauge or chart).
 

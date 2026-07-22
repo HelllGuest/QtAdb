@@ -102,3 +102,65 @@ void QmlBridge::refreshDevices()
     emit deviceListChanged();
     emit currentDeviceIndexChanged();
 }
+
+QString QmlBridge::infoModel() const { return m_infoModel; }
+QString QmlBridge::infoResolution() const { return m_infoResolution; }
+QString QmlBridge::infoDensity() const { return m_infoDensity; }
+QString QmlBridge::infoAndroidId() const { return m_infoAndroidId; }
+QString QmlBridge::infoAndroidVersion() const { return m_infoAndroidVersion; }
+QString QmlBridge::infoCpu() const { return m_infoCpu; }
+
+void QmlBridge::loadDeviceInfo()
+{
+    if (!deviceConnected())
+        return;
+
+    device dev = devList[m_currentDeviceIndex];
+
+    m_infoModel = "Loading...";
+    m_infoResolution = "Loading...";
+    m_infoDensity = "Loading...";
+    m_infoAndroidId = "Loading...";
+    m_infoAndroidVersion = "Loading...";
+    m_infoCpu = "Loading...";
+    emit deviceInfoChanged();
+
+    // Same commands/threading pattern as pageMaker::createPage_devInfo(); each
+    // adbThread runs one blocking `adb shell` call off the UI thread and
+    // reports back via signal_output.
+    auto *modelThread = new adbThread(this);
+    modelThread->initThread("adb shell getprop ro.product.model", dev);
+    connect(modelThread, &adbThread::signal_output, this, [this](QString v) { m_infoModel = v; emit deviceInfoChanged(); });
+    connect(modelThread, &QThread::finished, modelThread, &QObject::deleteLater);
+    modelThread->start();
+
+    auto *resolutionThread = new adbThread(this);
+    resolutionThread->initThread("adb shell wm size", dev, ": ");
+    connect(resolutionThread, &adbThread::signal_output, this, [this](QString v) { m_infoResolution = v; emit deviceInfoChanged(); });
+    connect(resolutionThread, &QThread::finished, resolutionThread, &QObject::deleteLater);
+    resolutionThread->start();
+
+    auto *densityThread = new adbThread(this);
+    densityThread->initThread("adb shell wm density", dev);
+    connect(densityThread, &adbThread::signal_output, this, [this](QString v) { m_infoDensity = v; emit deviceInfoChanged(); });
+    connect(densityThread, &QThread::finished, densityThread, &QObject::deleteLater);
+    densityThread->start();
+
+    auto *androidIdThread = new adbThread(this);
+    androidIdThread->initThread("adb shell settings get secure android_id", dev);
+    connect(androidIdThread, &adbThread::signal_output, this, [this](QString v) { m_infoAndroidId = v; emit deviceInfoChanged(); });
+    connect(androidIdThread, &QThread::finished, androidIdThread, &QObject::deleteLater);
+    androidIdThread->start();
+
+    auto *versionThread = new adbThread(this);
+    versionThread->initThread("adb shell getprop ro.build.version.release", dev);
+    connect(versionThread, &adbThread::signal_output, this, [this](QString v) { m_infoAndroidVersion = v; emit deviceInfoChanged(); });
+    connect(versionThread, &QThread::finished, versionThread, &QObject::deleteLater);
+    versionThread->start();
+
+    auto *cpuThread = new adbThread(this);
+    cpuThread->initThread("adb shell cat /proc/cpuinfo", dev, "#CPU#");
+    connect(cpuThread, &adbThread::signal_output, this, [this](QString v) { m_infoCpu = v; emit deviceInfoChanged(); });
+    connect(cpuThread, &QThread::finished, cpuThread, &QObject::deleteLater);
+    cpuThread->start();
+}
