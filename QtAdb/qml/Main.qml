@@ -1,26 +1,77 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
 
-// Dev-only scaffold window for the Qt Quick migration (MIGRATION_ROADMAP.md Phase 0).
+// Dev-only app shell for the Qt Quick migration (MIGRATION_ROADMAP.md Phase 2).
 // Not wired into the shipping UI yet — launched only via QTADB_QML_PREVIEW=1.
 ApplicationWindow {
     id: root
-    width: 480
-    height: 320
+    width: 900
+    height: 600
     visible: true
     title: "QtAdb QML Preview"
 
-    Column {
-        anchors.centerIn: parent
-        spacing: 12
+    header: ToolBar {
+        RowLayout {
+            anchors.fill: parent
+            anchors.margins: 8
+            spacing: 12
 
-        Label {
-            text: "QtAdb Qt Quick scaffold"
-            font.pixelSize: 20
+            Label {
+                text: bridge.currentDeviceSummary
+                font.bold: true
+                Layout.fillWidth: true
+            }
+
+            ComboBox {
+                id: deviceCombo
+                model: bridge.deviceList
+                textRole: "model"
+                Layout.preferredWidth: 260
+                currentIndex: bridge.currentDeviceIndex
+                onActivated: bridge.currentDeviceIndex = currentIndex
+            }
+
+            ToolButton {
+                text: "Refresh"
+                onClicked: bridge.refreshDevices()
+            }
+        }
+    }
+
+    RowLayout {
+        anchors.fill: parent
+        spacing: 0
+
+        ListView {
+            id: navList
+            Layout.preferredWidth: 200
+            Layout.fillHeight: true
+            model: bridge.navItems
+            currentIndex: bridge.currentPageIndex
+
+            delegate: ItemDelegate {
+                width: navList.width
+                text: modelData
+                highlighted: index === bridge.currentPageIndex
+                onClicked: bridge.currentPageIndex = index
+            }
         }
 
-        Label {
-            text: "App version: " + bridge.appVersion
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            color: "#f5f5f5"
+
+            Label {
+                anchors.centerIn: parent
+                text: bridge.deviceConnected
+                      ? bridge.navItems[bridge.currentPageIndex] + " page — not yet ported (see MIGRATION_ROADMAP.md Phase 3)"
+                      : "Please select a device"
+                wrapMode: Text.WordWrap
+                horizontalAlignment: Text.AlignHCenter
+                width: parent.width * 0.7
+            }
         }
     }
 }

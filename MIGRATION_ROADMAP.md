@@ -24,11 +24,11 @@ Maps from: `adbprocess.cpp/h`, `usb_listener.cpp/h`.
 
 Maps from: `mainwindow.cpp/h`, `pagemanager`/`pagemaker.cpp/h`, `pagelistitem`, `indexlistitem`, `basepage`, `welcomepage.cpp/h`.
 
-- [ ] Left index/nav list (`indexlistitem`) → QML `ListView` or `Drawer` component.
-- [ ] Page routing/registration → QML `StackView` or `Loader` to dynamically load feature pages in the main content area.
-- [ ] Welcome/connect screen (`welcomepage`) → Device picker + wireless-pairing entry point ported to QML.
-- [ ] Device summary widget → Header bar in QML showing connected device model/serial/state.
-- [ ] Expose backend state (device connected, state changes) to QML via `Q_PROPERTY` and signals.
+- [x] Left index/nav list (`indexlistitem`) → QML `ListView` or `Drawer` component.
+- [x] Page routing/registration → basic skeleton in place (`currentPageIndex` drives a placeholder content area); real per-page `Loader` targets land as each page is ported in Phase 3.
+- [ ] Welcome/connect screen (`welcomepage`) → Device picker + wireless-pairing entry point ported to QML. (Header device combo box added; wireless-pairing entry point still outstanding.)
+- [x] Device summary widget → Header bar in QML showing connected device model/serial/state.
+- [x] Expose backend state (device connected, state changes) to QML via `Q_PROPERTY` and signals.
 
 ## Phase 3 — Feature pages, priority order
 
