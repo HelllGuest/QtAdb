@@ -4,11 +4,13 @@
 #include <QObject>
 #include <QStringList>
 #include <QVariantList>
+#include <QTimer>
 
 #include "adbprocess.h"
 #include "textexplainer.h"
 #include "usb_listener.h"
 #include "threads/adbthread.h"
+#include "threads/thread_monitor.h"
 
 // Exposes C++ backend state/actions to QML during the Qt Quick migration.
 // Grows incrementally as pages get ported (see MIGRATION_ROADMAP.md Phase 2+).
@@ -30,6 +32,14 @@ class QmlBridge : public QObject
     Q_PROPERTY(QString infoAndroidId READ infoAndroidId NOTIFY deviceInfoChanged)
     Q_PROPERTY(QString infoAndroidVersion READ infoAndroidVersion NOTIFY deviceInfoChanged)
     Q_PROPERTY(QString infoCpu READ infoCpu NOTIFY deviceInfoChanged)
+
+    // DPI/resolution change forms (Phase 3a) - same commands as sp_dpiChanger / sp_wmsize.
+    Q_PROPERTY(QString dpiManageInfo READ dpiManageInfo NOTIFY dpiManageInfoChanged)
+    Q_PROPERTY(QString resolutionManageInfo READ resolutionManageInfo NOTIFY resolutionManageInfoChanged)
+
+    // CPU/mem live monitor (Phase 3a) - same polling pattern as MainWindow::setCurrentDevice's thread_monitor.
+    Q_PROPERTY(double cpuUsage READ cpuUsage NOTIFY monitorUpdated)
+    Q_PROPERTY(double memUsage READ memUsage NOTIFY monitorUpdated)
 
 public:
     explicit QmlBridge(QObject *parent = nullptr);
@@ -65,13 +75,32 @@ public:
     Q_INVOKABLE void rebootBootloader();
     Q_INVOKABLE void sendKeyEvent(int keyCode);
 
+    // DPI/resolution change forms (Phase 3a).
+    QString dpiManageInfo() const;
+    QString resolutionManageInfo() const;
+    Q_INVOKABLE void refreshDpiManageInfo();
+    Q_INVOKABLE void refreshResolutionManageInfo();
+    Q_INVOKABLE void setDensity(QString value);
+    Q_INVOKABLE void setResolution(QString width, QString height);
+
+    // CPU/mem live monitor.
+    double cpuUsage() const;
+    double memUsage() const;
+
 signals:
     void currentPageIndexChanged();
     void deviceListChanged();
     void currentDeviceIndexChanged();
     void deviceInfoChanged();
+    void dpiManageInfoChanged();
+    void resolutionManageInfoChanged();
+    void monitorUpdated();
+
+private slots:
+    void onMonitorUpdate(float cpu, float mem);
 
 private:
+    void restartMonitor();
     adbProcess *process;
     textExplainer *explainer;
     usb_listener *listener;
@@ -86,6 +115,14 @@ private:
     QString m_infoAndroidId = "Loading...";
     QString m_infoAndroidVersion = "Loading...";
     QString m_infoCpu = "Loading...";
+
+    QString m_dpiManageInfo = "";
+    QString m_resolutionManageInfo = "";
+
+    thread_monitor *monitorThread = nullptr;
+    QTimer *monitorTimer = nullptr;
+    double m_cpuUsage = 0;
+    double m_memUsage = 0;
 };
 
 #endif // QMLBRIDGE_H

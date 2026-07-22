@@ -36,8 +36,8 @@ Group by current `sonPages/` structure. Since the backend logic is kept, this ph
 
 ### 3a. Device Info (low complexity)
 - [x] Model/resolution/DPI/Android-ID/version/CPU info display in QML (async via `adbThread`, same commands as `pageMaker::createPage_devInfo`).
-- [ ] DPI + resolution change forms.
-- [ ] CPU/mem live monitor (feed polling data from `monitor.cpp` into a QML gauge or chart).
+- [x] DPI + resolution change forms — same commands as `sp_dpiChanger`/`sp_wmsize`.
+- [x] CPU/mem live monitor — `thread_monitor` polled every 2s, rendered as `ProgressBar`s in the header (same as `MainWindow::setCurrentDevice`/`slot_update_monitor`).
 
 ### 3b. Device Control (low-medium complexity)
 - [x] Power control buttons (shutdown/reboot/recovery/fastboot) using QML `Button` components.

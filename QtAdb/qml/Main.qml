@@ -23,6 +23,24 @@ ApplicationWindow {
                 Layout.fillWidth: true
             }
 
+            RowLayout {
+                spacing: 6
+                visible: bridge.deviceConnected
+
+                Label { text: "CPU" }
+                ProgressBar {
+                    from: 0; to: 100
+                    value: bridge.cpuUsage
+                    Layout.preferredWidth: 80
+                }
+                Label { text: "RAM" }
+                ProgressBar {
+                    from: 0; to: 100
+                    value: bridge.memUsage
+                    Layout.preferredWidth: 80
+                }
+            }
+
             ComboBox {
                 id: deviceCombo
                 model: bridge.deviceList

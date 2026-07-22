@@ -12,6 +12,7 @@ QmlBridge::QmlBridge(QObject *parent)
 
     connect(listener, &usb_listener::DeviceChanged, this, &QmlBridge::refreshDevices);
     qApp->installNativeEventFilter(listener);
+    connect(this, &QmlBridge::currentDeviceIndexChanged, this, &QmlBridge::restartMonitor);
 
     process->run("adb server");
     refreshDevices();
@@ -125,6 +126,9 @@ void QmlBridge::loadDeviceInfo()
     m_infoCpu = "Loading...";
     emit deviceInfoChanged();
 
+    refreshDpiManageInfo();
+    refreshResolutionManageInfo();
+
     // Same commands/threading pattern as pageMaker::createPage_devInfo(); each
     // adbThread runs one blocking `adb shell` call off the UI thread and
     // reports back via signal_output.
@@ -198,4 +202,86 @@ void QmlBridge::sendKeyEvent(int keyCode)
     if (!deviceConnected())
         return;
     process->run(QString("adb shell input keyevent %1").arg(keyCode), devList[m_currentDeviceIndex]);
+}
+
+QString QmlBridge::dpiManageInfo() const { return m_dpiManageInfo; }
+QString QmlBridge::resolutionManageInfo() const { return m_resolutionManageInfo; }
+
+void QmlBridge::refreshDpiManageInfo()
+{
+    if (!deviceConnected())
+        return;
+    m_dpiManageInfo = process->run("adb shell wm density", devList[m_currentDeviceIndex])
+                          .replace("Physical density", "Physical")
+                          .replace("Override density", "Current")
+                          .simplified();
+    emit dpiManageInfoChanged();
+}
+
+void QmlBridge::refreshResolutionManageInfo()
+{
+    if (!deviceConnected())
+        return;
+    m_resolutionManageInfo = process->run("adb shell wm size", devList[m_currentDeviceIndex])
+                                 .replace("Physical size", "Physical")
+                                 .replace("Override size", "Current")
+                                 .simplified();
+    emit resolutionManageInfoChanged();
+}
+
+void QmlBridge::setDensity(QString value)
+{
+    if (!deviceConnected() || !value.toInt())
+        return;
+    process->run("adb shell wm density " + value.simplified(), devList[m_currentDeviceIndex]);
+    refreshDpiManageInfo();
+}
+
+void QmlBridge::setResolution(QString width, QString height)
+{
+    if (!deviceConnected() || !width.toInt() || !height.toInt())
+        return;
+    process->run("adb shell wm size " + width.simplified() + "x" + height.simplified(), devList[m_currentDeviceIndex]);
+    refreshResolutionManageInfo();
+}
+
+double QmlBridge::cpuUsage() const { return m_cpuUsage; }
+double QmlBridge::memUsage() const { return m_memUsage; }
+
+void QmlBridge::restartMonitor()
+{
+    if (monitorTimer) {
+        monitorTimer->stop();
+        monitorTimer->deleteLater();
+        monitorTimer = nullptr;
+    }
+    if (monitorThread) {
+        monitorThread->disconnect();
+        monitorThread->quit();
+        monitorThread->deleteLater();
+        monitorThread = nullptr;
+    }
+
+    m_cpuUsage = 0;
+    m_memUsage = 0;
+    emit monitorUpdated();
+
+    if (!deviceConnected())
+        return;
+
+    // Same polling pattern as MainWindow::setCurrentDevice: a background
+    // thread_monitor sampled every 2s via a QTimer on the UI thread.
+    monitorThread = new thread_monitor(devList[m_currentDeviceIndex]);
+    monitorTimer = new QTimer(this);
+    connect(monitorTimer, &QTimer::timeout, monitorThread, &thread_monitor::getInfo);
+    connect(monitorThread, &thread_monitor::signal_monitor, this, &QmlBridge::onMonitorUpdate);
+    monitorThread->start();
+    monitorTimer->start(2000);
+}
+
+void QmlBridge::onMonitorUpdate(float cpu, float mem)
+{
+    m_cpuUsage = cpu * 100.0;
+    m_memUsage = mem * 100.0;
+    emit monitorUpdated();
 }
