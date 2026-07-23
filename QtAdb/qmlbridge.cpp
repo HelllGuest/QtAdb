@@ -2,6 +2,7 @@
 
 #include <QCoreApplication>
 #include <QVariantMap>
+#include <QUrl>
 
 QmlBridge::QmlBridge(QObject *parent)
     : QObject(parent)
@@ -284,4 +285,140 @@ void QmlBridge::onMonitorUpdate(float cpu, float mem)
     m_cpuUsage = cpu * 100.0;
     m_memUsage = mem * 100.0;
     emit monitorUpdated();
+}
+
+QVariantList QmlBridge::packageList() const { return m_packageList; }
+bool QmlBridge::packageListLoading() const { return m_packageListLoading; }
+
+void QmlBridge::refreshPackages(bool enabledOnly, bool disabledOnly, bool systemOnly, bool thirdPartyOnly)
+{
+    if (!deviceConnected())
+        return;
+
+    QString cmd = "adb shell pm list packages";
+    if (enabledOnly) cmd += " -e";
+    if (disabledOnly) cmd += " -d";
+    if (systemOnly) cmd += " -s";
+    if (thirdPartyOnly) cmd += " -3";
+
+    m_packageListLoading = true;
+    emit packageListLoadingChanged();
+
+    // Same command/parsing as sp_packages: one line per package, "package:<name>".
+    auto *packageThread = new adbThread(this);
+    packageThread->initThread(cmd, devList[m_currentDeviceIndex], "#PERMISSIONGROUPS#");
+    connect(packageThread, &adbThread::signal_output, this, [this](QString output) {
+        QStringList names;
+        for (const QString &line : explainer->explainPermissionGroups(output)) {
+            QStringList parts = line.simplified().split(":");
+            if (parts.count() >= 2)
+                names.append(parts[1]);
+        }
+        names.sort(Qt::CaseInsensitive);
+
+        m_packageList.clear();
+        for (const QString &name : names)
+            m_packageList.append(name);
+
+        m_packageListLoading = false;
+        emit packageListChanged();
+        emit packageListLoadingChanged();
+    });
+    connect(packageThread, &QThread::finished, packageThread, &QObject::deleteLater);
+    packageThread->start();
+}
+
+bool QmlBridge::installInProgress() const { return m_installInProgress; }
+QString QmlBridge::installStatus() const { return m_installStatus; }
+
+void QmlBridge::installApk(QString filePath)
+{
+    if (!deviceConnected())
+        return;
+
+    QString localPath = QUrl(filePath).isLocalFile() ? QUrl(filePath).toLocalFile() : filePath;
+
+    m_installInProgress = true;
+    m_installStatus = "Installing...";
+    emit installStatusChanged();
+
+    // Same command/threading as sp_installer.
+    auto *installThread = new adbThread(this);
+    installThread->initThread("adb install ~ " + localPath + " ~", devList[m_currentDeviceIndex], "#INSTALL#");
+    connect(installThread, &adbThread::signal_output, this, [this](QString output) {
+        m_installInProgress = false;
+        m_installStatus = output.contains("Success") ? "Installation Successful" : "Error";
+        emit installStatusChanged();
+    });
+    connect(installThread, &QThread::finished, installThread, &QObject::deleteLater);
+    installThread->start();
+}
+
+QString QmlBridge::selectedPackageName() const { return m_selectedPackageName; }
+QString QmlBridge::selectedPackagePath() const { return m_selectedPackagePath; }
+QString QmlBridge::selectedPackageInstaller() const { return m_selectedPackageInstaller; }
+
+void QmlBridge::selectPackage(QString packageName)
+{
+    if (!deviceConnected())
+        return;
+
+    m_selectedPackageName = packageName;
+    m_selectedPackagePath = "Loading...";
+    m_selectedPackageInstaller = "Loading...";
+    emit selectedPackageChanged();
+
+    device dev = devList[m_currentDeviceIndex];
+
+    // Same commands as tp_packageProfile::setDevice().
+    auto *fileThread = new adbThread(this);
+    fileThread->initThread("adb shell pm list packages -f " + packageName, dev);
+    connect(fileThread, &adbThread::signal_output, this, [this](QString output) {
+        m_selectedPackagePath = explainer->get_words_after(output, "package:");
+        emit selectedPackageChanged();
+    });
+    connect(fileThread, &QThread::finished, fileThread, &QObject::deleteLater);
+    fileThread->start();
+
+    auto *installerThread = new adbThread(this);
+    installerThread->initThread("adb shell pm list packages -i " + packageName, dev);
+    connect(installerThread, &adbThread::signal_output, this, [this](QString output) {
+        m_selectedPackageInstaller = explainer->get_words_after(output, "installer=");
+        emit selectedPackageChanged();
+    });
+    connect(installerThread, &QThread::finished, installerThread, &QObject::deleteLater);
+    installerThread->start();
+}
+
+void QmlBridge::uninstallSelectedPackage()
+{
+    if (!deviceConnected() || m_selectedPackageName.isEmpty())
+        return;
+    process->run("adb shell pm uninstall " + m_selectedPackageName, devList[m_currentDeviceIndex]);
+    m_selectedPackageName = "";
+    emit selectedPackageChanged();
+    refreshPackages(false, false, false, false);
+}
+
+void QmlBridge::clearSelectedPackageData()
+{
+    if (!deviceConnected() || m_selectedPackageName.isEmpty())
+        return;
+    process->run("adb shell pm clear " + m_selectedPackageName, devList[m_currentDeviceIndex]);
+}
+
+void QmlBridge::enableSelectedPackage()
+{
+    if (!deviceConnected() || m_selectedPackageName.isEmpty())
+        return;
+    process->run("adb shell pm enable " + m_selectedPackageName, devList[m_currentDeviceIndex]);
+    refreshPackages(false, false, false, false);
+}
+
+void QmlBridge::disableSelectedPackage()
+{
+    if (!deviceConnected() || m_selectedPackageName.isEmpty())
+        return;
+    process->run("adb shell pm disable-user " + m_selectedPackageName, devList[m_currentDeviceIndex]);
+    refreshPackages(false, false, false, false);
 }

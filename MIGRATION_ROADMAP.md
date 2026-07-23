@@ -45,10 +45,10 @@ Group by current `sonPages/` structure. Since the backend logic is kept, this ph
 - [ ] Custom command runner + "open terminal here" — lives under Advanced (`sp_customize_cmd`) in the legacy app, not Device Control; deferred to Phase 3e.
 
 ### 3c. Package Manager (medium complexity)
-- [ ] APK install flow (drag-drop into QML area or file picker → C++ backend).
-- [ ] Package list with filter/search (`TableView` or `ListView` in QML driven by a `QAbstractTableModel` exposed from C++).
-- [ ] Package detail popup/profile.
-- [ ] Permission lists, features, libraries, and user lists.
+- [x] APK install flow — native `FileDialog` (Qt.labs/QtQuick.Dialogs) → `QmlBridge::installApk`, same as `sp_installer`.
+- [x] Package list with filter/search — `ListView` driven by `packageList` (`QVariantList`), filters same as `sp_packages` (`pm list packages -e/-d/-s/-3`).
+- [x] Package detail popup/profile — QML `Dialog` with enable/disable/clear-data/uninstall, same commands as `tp_packageProfile`.
+- [ ] Permission lists, features, libraries, and user lists — `sp_permissions`/`sp_features`/`sp_libraries`/`sp_users` not yet ported.
 
 ### 3d. Activation (low complexity, data-driven)
 - [ ] Port the activation data table to a QML `ListView`.

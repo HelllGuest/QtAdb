@@ -100,7 +100,7 @@ ApplicationWindow {
 
             // Pages ported so far get a real Loader source; everything else
             // falls back to the placeholder below (see MIGRATION_ROADMAP.md Phase 3).
-            readonly property var portedPages: ({ 0: "DeviceInfoPage.qml", 3: "DeviceControlPage.qml" })
+            readonly property var portedPages: ({ 0: "DeviceInfoPage.qml", 2: "PackageManagerPage.qml", 3: "DeviceControlPage.qml" })
             readonly property bool hasPortedPage: bridge.deviceConnected && (bridge.currentPageIndex in portedPages)
 
             Loader {

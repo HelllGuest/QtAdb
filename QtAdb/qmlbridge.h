@@ -41,6 +41,19 @@ class QmlBridge : public QObject
     Q_PROPERTY(double cpuUsage READ cpuUsage NOTIFY monitorUpdated)
     Q_PROPERTY(double memUsage READ memUsage NOTIFY monitorUpdated)
 
+    // Package Manager (Phase 3c) - list/filter same as sp_packages, "pm list packages".
+    Q_PROPERTY(QVariantList packageList READ packageList NOTIFY packageListChanged)
+    Q_PROPERTY(bool packageListLoading READ packageListLoading NOTIFY packageListLoadingChanged)
+
+    // APK install flow (Phase 3c) - same as sp_installer.
+    Q_PROPERTY(bool installInProgress READ installInProgress NOTIFY installStatusChanged)
+    Q_PROPERTY(QString installStatus READ installStatus NOTIFY installStatusChanged)
+
+    // Package detail/profile (Phase 3c) - same as tp_packageProfile.
+    Q_PROPERTY(QString selectedPackageName READ selectedPackageName NOTIFY selectedPackageChanged)
+    Q_PROPERTY(QString selectedPackagePath READ selectedPackagePath NOTIFY selectedPackageChanged)
+    Q_PROPERTY(QString selectedPackageInstaller READ selectedPackageInstaller NOTIFY selectedPackageChanged)
+
 public:
     explicit QmlBridge(QObject *parent = nullptr);
 
@@ -87,6 +100,24 @@ public:
     double cpuUsage() const;
     double memUsage() const;
 
+    // Package Manager (Phase 3c).
+    QVariantList packageList() const;
+    bool packageListLoading() const;
+    Q_INVOKABLE void refreshPackages(bool enabledOnly, bool disabledOnly, bool systemOnly, bool thirdPartyOnly);
+
+    bool installInProgress() const;
+    QString installStatus() const;
+    Q_INVOKABLE void installApk(QString filePath);
+
+    QString selectedPackageName() const;
+    QString selectedPackagePath() const;
+    QString selectedPackageInstaller() const;
+    Q_INVOKABLE void selectPackage(QString packageName);
+    Q_INVOKABLE void uninstallSelectedPackage();
+    Q_INVOKABLE void clearSelectedPackageData();
+    Q_INVOKABLE void enableSelectedPackage();
+    Q_INVOKABLE void disableSelectedPackage();
+
 signals:
     void currentPageIndexChanged();
     void deviceListChanged();
@@ -95,6 +126,10 @@ signals:
     void dpiManageInfoChanged();
     void resolutionManageInfoChanged();
     void monitorUpdated();
+    void packageListChanged();
+    void packageListLoadingChanged();
+    void installStatusChanged();
+    void selectedPackageChanged();
 
 private slots:
     void onMonitorUpdate(float cpu, float mem);
@@ -123,6 +158,16 @@ private:
     QTimer *monitorTimer = nullptr;
     double m_cpuUsage = 0;
     double m_memUsage = 0;
+
+    QVariantList m_packageList;
+    bool m_packageListLoading = false;
+
+    bool m_installInProgress = false;
+    QString m_installStatus = "";
+
+    QString m_selectedPackageName = "";
+    QString m_selectedPackagePath = "";
+    QString m_selectedPackageInstaller = "";
 };
 
 #endif // QMLBRIDGE_H
